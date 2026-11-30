@@ -1,0 +1,14 @@
+{
+  "app\\page.tsx -> @/lib/docx": {
+    "id": "app\\page.tsx -> @/lib/docx",
+    "files": [
+      "static/chunks/_app-pages-browser_lib_docx_ts.js"
+    ]
+  },
+  "app\\page.tsx -> @/lib/pdf": {
+    "id": "app\\page.tsx -> @/lib/pdf",
+    "files": [
+      "static/chunks/_app-pages-browser_lib_pdf_ts.js"
+    ]
+  }
+}

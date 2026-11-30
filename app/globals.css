@@ -1,0 +1,8 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root{--bg:#f3f6f9;--card:#fff;--ink:#12263a;--mute:#5b6b7b;--line:#d6dee6;--pri:#0b4f6c;--priink:#fff;--acc:#e0912f;--ok:#1a7f5a;--bad:#b3261e;--soft:#e8f1f5;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a24;--card:#152633;--ink:#e6eef5;--mute:#94a6b6;--line:#2a3f50;--pri:#4fb3d9;--priink:#07202c;--acc:#f0a84a;--ok:#4cc79a;--bad:#ff8a80;--soft:#1c3345;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a24;--card:#152633;--ink:#e6eef5;--mute:#94a6b6;--line:#2a3f50;--pri:#4fb3d9;--priink:#07202c;--acc:#f0a84a;--ok:#4cc79a;--bad:#ff8a80;--soft:#1c3345;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+.fld{@apply w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-base text-ink outline-none focus:ring-2 focus:ring-pri}
+.fld.err{@apply border-bad ring-1 ring-bad}
+.lbl{@apply mb-1 block text-xs font-semibold text-mute lg:sr-only}

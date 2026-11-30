@@ -1,0 +1,97 @@
+"use client";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FileDown, Loader2, RotateCcw } from "lucide-react";
+import IkuCard from "@/components/IkuCard";
+import { useForm, loadFiles, saveFiles, clearFiles } from "@/lib/store";
+import ThemeToggle from "@/components/ThemeToggle";
+import { UPT, IKU, FilesMap, fullName, pn, RELAX } from "@/lib/data";
+
+export default function Page() {
+  const f = useForm();
+  const [files, setFilesState] = useState<FilesMap>({});
+  const [ready, setReady] = useState(false);
+  const [showErr, setShowErr] = useState(false);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [msg, setMsg] = useState<{ t: string; bad?: boolean } | null>(null);
+
+  useEffect(() => { useForm.persist.rehydrate(); loadFiles().then((x) => { setFilesState(x); setReady(true); }); }, []);
+  useEffect(() => { if (!msg) return; const id = setTimeout(() => setMsg(null), 5000); return () => clearTimeout(id); }, [msg]);
+  const setFiles = (x: FilesMap) => { setFilesState(x); saveFiles(x); };
+
+  const nT = IKU.filter((_, k) => pn(f.t[k + 1])).length;
+  const nF = IKU.filter((_, k) => (files[k + 1] ?? []).length).length;
+  const u = f.upt !== "" ? UPT[+f.upt] : null;
+  const head = [!!f.tw, f.upt !== "", !!f.no.trim(), !!f.tgl, !!f.kat.trim()];
+  const done = Math.round(((nT + nF + head.filter(Boolean).length * 3.6) / (18 * 2 + 18)) * 100);
+
+  async function go() {
+    setShowErr(true);
+    const headErr = (RELAX ? head.slice(0, 2) : head).findIndex((x) => !x);
+    if (headErr >= 0) { setMsg({ t: "Lengkapi informasi surat terlebih dulu.", bad: true }); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    const miss = RELAX ? -1 : IKU.findIndex((_, k) => !pn(f.t[k + 1]) || !(files[k + 1] ?? []).length);
+    if (miss >= 0) { setMsg({ t: `IKU ${miss + 1} belum lengkap (Target dan lampiran wajib).`, bad: true }); setTimeout(() => document.getElementById(`iku-${miss + 1}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 350); return; }
+    try {
+      setBusy("Mengisi template nota dinas…");
+      const [{ generatePdf }, { fillTemplate }] = await Promise.all([import("@/lib/pdf"), import("@/lib/docx")]);
+      const docx = await fillTemplate(f);
+      let nota: ArrayBuffer | null = null;
+      try { setBusy("Mengonversi nota dinas ke PDF…"); const r = await fetch("/api/convert", { method: "POST", body: docx }); if (r.ok) nota = await r.arrayBuffer(); } catch {}
+      const { bytes, name } = await generatePdf(f, files, nota, (i) => setBusy(`Menggabungkan lampiran IKU ${i}/18…`));
+      const save = (data: Uint8Array, type: string, fn: string) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); };
+      if (!nota) { save(docx, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", name.replace(" (Lampiran).pdf", " (Nota Dinas).docx")); }
+      save(bytes, "application/pdf", name);
+      if (!nota) { setMsg({ t: "Konversi server tidak tersedia: Nota Dinas (.docx) dan PDF lampiran diunduh terpisah.", bad: true }); setBusy(null); return; }
+      setMsg({ t: "PDF berhasil dibuat dan diunduh." });
+    } catch (e) { console.error(e); setMsg({ t: "Gagal membuat PDF. Pastikan semua lampiran valid (PDF/gambar tidak rusak).", bad: true }); }
+    setBusy(null);
+  }
+  async function reset() { if (!confirm("Kosongkan semua data dan lampiran tersimpan?")) return; f.reset(); setFilesState({}); await clearFiles(); setShowErr(false); }
+  const err = (ok: boolean) => (showErr && !ok ? " err" : "");
+
+  return (
+    <div className="pb-32">
+      <header className="border-b-4 border-acc bg-pri px-4 pb-5 pt-[calc(env(safe-area-inset-top)+20px)] text-priink">
+        <div className="mx-auto flex max-w-6xl items-start justify-between gap-3">
+          <div><h1 className="font-serif text-xl font-bold leading-tight">Generator Nota Dinas Capaian IKU UPT</h1>
+            {/* <p className="mt-1 text-sm opacity-85">Draf tersimpan di browser Anda.</p> */}</div>
+          <ThemeToggle />
+        </div>
+        {/* {RELAX && <p className="mx-auto mt-3 max-w-6xl rounded-md bg-acc px-3 py-1.5 text-xs font-bold text-black">MODE DEV: Target &amp; lampiran tidak wajib diisi (testing)</p>} */}
+      </header>
+      <main className="mx-auto max-w-6xl space-y-4 px-3 py-4">
+        <section className="rounded-xl border border-line bg-card p-4">
+          <h2 className="mb-3 font-serif text-base font-bold">1 · Informasi Surat</h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div><label className="lbl !not-sr-only">Triwulan</label>
+              <div className="grid grid-cols-4 gap-2">{["I", "II", "III", "IV"].map((t) => (
+                <button key={t} onClick={() => f.patch({ tw: t })} className={`rounded-lg border py-2.5 text-sm font-bold transition active:scale-95 ${f.tw === t ? "border-pri bg-pri text-priink" : "border-line text-ink"} ${!f.tw && showErr ? "border-bad" : ""}`}>{t}</button>))}</div></div>
+            <div><label className="lbl !not-sr-only">Nama UPT</label>
+              <select className={"fld" + err(f.upt !== "")} value={f.upt} onChange={(e) => f.patch({ upt: e.target.value })}>
+                <option value="">— Pilih UPT —</option>{UPT.map((x, i) => <option key={i} value={i}>{x.n}</option>)}</select></div>
+            <div><label className="lbl !not-sr-only">Nomor Surat</label><input className={"fld" + err(!!f.no.trim())} value={f.no} onChange={(e) => f.patch({ no: e.target.value })} placeholder="mis. 123/DJPT.5/PL.510/IV/2027" /></div>
+            <div><label className="lbl !not-sr-only">Tanggal Surat</label><input type="date" className={"fld" + err(!!f.tgl)} value={f.tgl} onChange={(e) => f.patch({ tgl: e.target.value })} /></div>
+            <div className="sm:col-span-2 lg:col-span-2"><label className="lbl !not-sr-only">Nama Ketua Tim Kerja Dukungan Manajemen</label><input className={"fld" + err(!!f.kat.trim())} value={f.kat} onChange={(e) => f.patch({ kat: e.target.value })} placeholder="Nama lengkap + gelar" /></div>
+          </div>
+          <AnimatePresence>{u && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-3 text-sm text-mute">{fullName(u)} — {u.k}, {u.p}{u.j === "BBPI" && " · Catatan: BBPI memiliki daftar IKU berbeda dari template 18 IKU."}</motion.p>}</AnimatePresence>
+        </section>
+        <h2 className="px-1 pt-2 font-serif text-base font-bold">2 · Indikator Kinerja Utama</h2>
+        <div className="hidden grid-cols-[2rem_minmax(0,1fr)_8rem_8rem_4.5rem_14rem] gap-x-3 rounded-t-xl border border-b-0 border-line bg-soft px-4 py-2 text-xs font-bold uppercase tracking-wide text-mute lg:grid">
+          <span>No</span><span>Indikator Kinerja (IKU)</span><span className="text-right">Target</span><span className="text-right">Capaian</span><span className="text-right">%</span><span>Data dukung</span></div>
+        <div className="space-y-3 lg:space-y-0 lg:divide-y lg:divide-line lg:rounded-b-xl lg:border lg:border-line lg:bg-card">
+          {ready && IKU.map((_, k) => <IkuCard key={k} i={k + 1} files={files} setFiles={setFiles} showErr={showErr} />)}
+        </div>
+        <button onClick={reset} className="mx-auto flex items-center gap-1.5 py-2 text-sm text-mute"><RotateCcw size={14} /> Kosongkan form</button>
+      </main>
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card px-3 pb-[calc(env(safe-area-inset-bottom)+10px)] pt-2.5">
+        <AnimatePresence>{(msg || busy) && <motion.p initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }} className={`mb-2 text-center text-sm font-medium ${msg?.bad ? "text-bad" : "text-ok"}`}>{busy ?? msg?.t}</motion.p>}</AnimatePresence>
+        <div className="mx-auto flex max-w-6xl items-center gap-3">
+          <div className="min-w-0 flex-1"><div className="h-2 overflow-hidden rounded-full bg-soft"><motion.div className="h-full bg-ok" animate={{ width: `${Math.min(done, 100)}%` }} /></div>
+            <p className="mt-1 text-xs text-mute">Target {nT}/18 · Lampiran {nF}/18</p></div>
+          <button onClick={go} disabled={!!busy} className="flex items-center gap-2 rounded-xl bg-pri px-5 py-3 font-bold text-priink transition active:scale-95 disabled:opacity-60">
+            {busy ? <Loader2 className="animate-spin" size={18} /> : <FileDown size={18} />} Unduh PDF</button>
+        </div>
+      </div>
+    </div>
+  );
+}
