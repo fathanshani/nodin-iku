@@ -4,6 +4,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
+ENV DOCKER_BUILD=1
 RUN npm run build
 
 FROM node:20-bookworm-slim

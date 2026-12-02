@@ -32,16 +32,16 @@ export default function Page() {
     const miss = RELAX ? -1 : IKU.findIndex((_, k) => !pn(f.t[k + 1]) || !(files[k + 1] ?? []).length);
     if (miss >= 0) { setMsg({ t: `IKU ${miss + 1} belum lengkap (Target dan lampiran wajib).`, bad: true }); setTimeout(() => document.getElementById(`iku-${miss + 1}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 350); return; }
     try {
-      setBusy("Mengisi template nota dinas…");
-      const [{ generatePdf }, { fillTemplate }] = await Promise.all([import("@/lib/pdf"), import("@/lib/docx")]);
-      const docx = await fillTemplate(f);
+      setBusy("Menyusun nota dinas…");
+      const [{ generatePdf }, { buildNota }] = await Promise.all([import("@/lib/pdf"), import("@/lib/nota")]);
       let nota: ArrayBuffer | null = null;
-      try { setBusy("Mengonversi nota dinas ke PDF…"); const r = await fetch("/api/convert", { method: "POST", body: docx }); if (r.ok) nota = await r.arrayBuffer(); } catch {}
+      // Opsional: konversi DOCX asli via LibreOffice (set NEXT_PUBLIC_SERVER_CONVERT=true). Bila gagal, otomatis pakai nota buatan browser.
+      if (process.env.NEXT_PUBLIC_SERVER_CONVERT === "true") {
+        try { const { fillTemplate } = await import("@/lib/docx"); const r = await fetch("/api/convert", { method: "POST", body: await fillTemplate(f) }); if (r.ok) nota = await r.arrayBuffer(); } catch {}
+      }
+      nota = nota ?? buildNota(f);
       const { bytes, name } = await generatePdf(f, files, nota, (i) => setBusy(`Menggabungkan lampiran IKU ${i}/18…`));
-      const save = (data: Uint8Array, type: string, fn: string) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); };
-      if (!nota) { save(docx, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", name.replace(" (Lampiran).pdf", " (Nota Dinas).docx")); }
-      save(bytes, "application/pdf", name);
-      if (!nota) { setMsg({ t: "Konversi server tidak tersedia: Nota Dinas (.docx) dan PDF lampiran diunduh terpisah.", bad: true }); setBusy(null); return; }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
       setMsg({ t: "PDF berhasil dibuat dan diunduh." });
     } catch (e) { console.error(e); setMsg({ t: "Gagal membuat PDF. Pastikan semua lampiran valid (PDF/gambar tidak rusak).", bad: true }); }
     setBusy(null);
@@ -54,10 +54,10 @@ export default function Page() {
       <header className="border-b-4 border-acc bg-pri px-4 pb-5 pt-[calc(env(safe-area-inset-top)+20px)] text-priink">
         <div className="mx-auto flex max-w-6xl items-start justify-between gap-3">
           <div><h1 className="font-serif text-xl font-bold leading-tight">Generator Nota Dinas Capaian IKU UPT</h1>
-            {/* <p className="mt-1 text-sm opacity-85">Draf tersimpan di browser Anda.</p> */}</div>
+            <p className="mt-1 text-sm opacity-85">Draf tersimpan di browser Anda.</p></div>
           <ThemeToggle />
         </div>
-        {/* {RELAX && <p className="mx-auto mt-3 max-w-6xl rounded-md bg-acc px-3 py-1.5 text-xs font-bold text-black">MODE DEV: Target &amp; lampiran tidak wajib diisi (testing)</p>} */}
+        {RELAX && <p className="mx-auto mt-3 max-w-6xl rounded-md bg-acc px-3 py-1.5 text-xs font-bold text-black">MODE DEV: Target &amp; lampiran tidak wajib diisi (testing)</p>}
       </header>
       <main className="mx-auto max-w-6xl space-y-4 px-3 py-4">
         <section className="rounded-xl border border-line bg-card p-4">

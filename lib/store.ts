@@ -1,6 +1,6 @@
 "use client";
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { persist, createJSONStorage } from "zustand/middleware";
 import { get, set, del } from "idb-keyval";
 import { EMPTY, Form, FilesMap } from "./data";
 
@@ -10,7 +10,7 @@ export const useForm = create<S>()(persist((s) => ({
   patch: (p) => s(p),
   setVal: (k, i, v) => s((st) => ({ [k]: { ...st[k], [i]: v } }) as Partial<Form>),
   reset: () => s({ ...EMPTY }),
-}), { name: "ikuDraft", skipHydration: true, partialize: ({ tw, upt, no, tgl, kat, t, c }) => ({ tw, upt, no, tgl, kat, t, c }) }));
+}), { name: "ikuDraft", skipHydration: true, storage: createJSONStorage(() => { if (typeof window === "undefined") throw new Error("ssr"); return window.localStorage; }), partialize: ({ tw, upt, no, tgl, kat, t, c }) => ({ tw, upt, no, tgl, kat, t, c }) }));
 
 const KEY = "ikuFiles";
 export const loadFiles = async (): Promise<FilesMap> => { try { return (await get(KEY)) ?? {}; } catch { return {}; } };
