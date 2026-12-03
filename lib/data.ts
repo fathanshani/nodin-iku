@@ -59,3 +59,6 @@ export const pct = (f: Form, i: number) => { const p = pctNum(f, i); return p ==
 export const RELAX = process.env.NEXT_PUBLIC_SKIP_VALIDATION
   ? process.env.NEXT_PUBLIC_SKIP_VALIDATION === "true"
   : process.env.NODE_ENV !== "production";
+
+/** Tahun nota: otomatis dari Tanggal Surat; bila belum diisi, tahun berjalan. */
+export const yearOf = (f: Form) => (f.tgl ? f.tgl.slice(0, 4) : String(new Date().getFullYear()));

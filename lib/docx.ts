@@ -1,19 +1,12 @@
 import JSZip from "jszip";
-import { IKU, UPT, Form, fullName, fmtDate, pn, fmt, pct } from "./data";
+import { IKU, UPT, Form, fullName, fmtDate, pn, fmt, pct, yearOf } from "./data";
 
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 
-/** Isi placeholder <<...>> pada template .docx tanpa mengubah format/font aslinya. */
-export async function fillTemplate(f: Form): Promise<Uint8Array> {
-  const res = await fetch("/template/nodin.docx");
-  if (!res.ok) throw new Error("Template nodin.docx tidak ditemukan");
-  const zip = await JSZip.loadAsync(await res.arrayBuffer());
-  let xml = await zip.file("word/document.xml")!.async("string");
-
-  const nm = fullName(UPT[+f.upt]), tw = "Triwulan " + f.tw;
-  const have = IKU.filter((_, k) => pn(f.c[k + 1]) !== null).length;
+function values(f: Form): Record<string, string> {
+  const tw = "Triwulan " + f.tw, have = IKU.filter((_, k) => pn(f.c[k + 1]) !== null).length;
   const v: Record<string, string> = {
-    No_Surat: f.no, Nama_UPT: nm, Triwulan: tw, Tgl_Surat: fmtDate(f.tgl),
+    No_Surat: f.no, Nama_UPT: fullName(UPT[+f.upt]), Triwulan: tw, Tahun: yearOf(f), Tgl_Surat: fmtDate(f.tgl),
     Memiliki_Capaian: String(have), Belum_Capaian: String(18 - have), Nama_Katimja_Dukman: f.kat,
   };
   IKU.forEach((_, k) => {
@@ -22,8 +15,42 @@ export async function fillTemplate(f: Form): Promise<Uint8Array> {
     v[`IKU${i}_Capaian`] = c === null ? "-" : fmt(c);
     v[`IKU${i}_%Capaian`] = pct(f, i);
   });
-  for (const [k, val] of Object.entries(v)) xml = xml.split(`&lt;&lt;${k}&gt;&gt;`).join(esc(val));
+  return v;
+}
 
-  zip.file("word/document.xml", xml);
+/** Ganti <<placeholder>> dalam satu paragraf, walau Word memecahnya ke beberapa run (<<, Tahun, >>). */
+function fillParagraph(ts: Element[], v: Record<string, string>) {
+  const full = ts.map((t) => t.textContent || "").join("");
+  if (!full.includes("<<")) return;
+  const ms = [...full.matchAll(/<<([^<>]+)>>/g)].reverse(); // dari belakang agar offset awal tetap valid
+  for (const m of ms) {
+    const s = m.index!, e = s + m[0].length, rep = v[m[1]] ?? "";
+    let pos = 0;
+    ts.forEach((t) => {
+      const txt = t.textContent || "", a = pos, b = pos + txt.length; pos = b;
+      if (b <= s || a >= e) return;
+      const from = Math.max(s, a) - a, to = Math.min(e, b) - a;
+      t.textContent = txt.slice(0, from) + (s >= a && s < b ? rep : "") + txt.slice(to);
+      t.setAttribute("xml:space", "preserve");
+    });
+  }
+}
+
+/** Isi template .docx (format & font asli tetap). */
+export async function fillDocx(buf: ArrayBuffer, f: Form): Promise<Uint8Array> {
+  const zip = await JSZip.loadAsync(buf);
+  const xml = await zip.file("word/document.xml")!.async("string");
+  const doc = new DOMParser().parseFromString(xml, "application/xml");
+  const v = values(f);
+  Array.from(doc.getElementsByTagNameNS(W, "p")).forEach((p) => fillParagraph(Array.from(p.getElementsByTagNameNS(W, "t")), v));
+  let out = new XMLSerializer().serializeToString(doc);
+  if (!out.startsWith("<?xml")) out = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + out;
+  zip.file("word/document.xml", out);
   return zip.generateAsync({ type: "uint8array", compression: "DEFLATE" });
+}
+
+export async function fillTemplate(f: Form): Promise<Uint8Array> {
+  const res = await fetch("/template/nodin.docx");
+  if (!res.ok) throw new Error("Template nodin.docx tidak ditemukan");
+  return fillDocx(await res.arrayBuffer(), f);
 }

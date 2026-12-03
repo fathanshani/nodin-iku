@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FileDown, Loader2, RotateCcw } from "lucide-react";
+import { FileDown, FileText, Loader2, RotateCcw } from "lucide-react";
 import IkuCard from "@/components/IkuCard";
 import { useForm, loadFiles, saveFiles, clearFiles } from "@/lib/store";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -25,25 +25,34 @@ export default function Page() {
   const head = [!!f.tw, f.upt !== "", !!f.no.trim(), !!f.tgl, !!f.kat.trim()];
   const done = Math.round(((nT + nF + head.filter(Boolean).length * 3.6) / (18 * 2 + 18)) * 100);
 
-  async function go() {
+  async function go(kind: "pdf" | "docx") {
     setShowErr(true);
     const headErr = (RELAX ? head.slice(0, 2) : head).findIndex((x) => !x);
     if (headErr >= 0) { setMsg({ t: "Lengkapi informasi surat terlebih dulu.", bad: true }); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-    const miss = RELAX ? -1 : IKU.findIndex((_, k) => !pn(f.t[k + 1]) || !(files[k + 1] ?? []).length);
-    if (miss >= 0) { setMsg({ t: `IKU ${miss + 1} belum lengkap (Target dan lampiran wajib).`, bad: true }); setTimeout(() => document.getElementById(`iku-${miss + 1}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 350); return; }
+    // Word hanya memuat nota, jadi lampiran hanya diwajibkan untuk PDF.
+    const miss = RELAX ? -1 : IKU.findIndex((_, k) => !pn(f.t[k + 1]) || (kind === "pdf" && !(files[k + 1] ?? []).length));
+    if (miss >= 0) { setMsg({ t: `IKU ${miss + 1} belum lengkap (Target${kind === "pdf" ? " dan lampiran" : ""} wajib).`, bad: true }); setTimeout(() => document.getElementById(`iku-${miss + 1}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 350); return; }
+    const save = (data: Uint8Array, type: string, name: string) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
     try {
-      setBusy("Menyusun nota dinas…");
-      const [{ generatePdf }, { buildNota }] = await Promise.all([import("@/lib/pdf"), import("@/lib/nota")]);
-      let nota: ArrayBuffer | null = null;
-      // Opsional: konversi DOCX asli via LibreOffice (set NEXT_PUBLIC_SERVER_CONVERT=true). Bila gagal, otomatis pakai nota buatan browser.
-      if (process.env.NEXT_PUBLIC_SERVER_CONVERT === "true") {
-        try { const { fillTemplate } = await import("@/lib/docx"); const r = await fetch("/api/convert", { method: "POST", body: await fillTemplate(f) }); if (r.ok) nota = await r.arrayBuffer(); } catch {}
+      if (kind === "docx") {
+        setBusy("Mengisi template Word…");
+        const { fillTemplate } = await import("@/lib/docx");
+        save(await fillTemplate(f), "application/vnd.openxmlformats-officedocument.wordprocessingml.document", `Nota Dinas Capaian IKU Triwulan ${f.tw} - ${fullName(UPT[+f.upt])}.docx`);
+        setMsg({ t: "File Word (nota dinas) berhasil diunduh." });
+      } else {
+        setBusy("Menyusun nota dinas…");
+        const [{ generatePdf }, { buildNota }] = await Promise.all([import("@/lib/pdf"), import("@/lib/nota")]);
+        let nota: ArrayBuffer | null = null;
+        // Opsional: konversi DOCX asli via LibreOffice (NEXT_PUBLIC_SERVER_CONVERT=true). Bila gagal, pakai nota buatan browser.
+        if (process.env.NEXT_PUBLIC_SERVER_CONVERT === "true") {
+          try { const { fillTemplate } = await import("@/lib/docx"); const r = await fetch("/api/convert", { method: "POST", body: await fillTemplate(f) }); if (r.ok) nota = await r.arrayBuffer(); } catch {}
+        }
+        nota = nota ?? buildNota(f);
+        const { bytes, name } = await generatePdf(f, files, nota, (i) => setBusy(`Menggabungkan lampiran IKU ${i}/18…`));
+        save(bytes, "application/pdf", name);
+        setMsg({ t: "PDF berhasil dibuat dan diunduh." });
       }
-      nota = nota ?? buildNota(f);
-      const { bytes, name } = await generatePdf(f, files, nota, (i) => setBusy(`Menggabungkan lampiran IKU ${i}/18…`));
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
-      setMsg({ t: "PDF berhasil dibuat dan diunduh." });
-    } catch (e) { console.error(e); setMsg({ t: "Gagal membuat PDF. Pastikan semua lampiran valid (PDF/gambar tidak rusak).", bad: true }); }
+    } catch (e) { console.error(e); setMsg({ t: kind === "pdf" ? "Gagal membuat PDF. Pastikan semua lampiran valid (PDF/gambar tidak rusak)." : "Gagal membuat file Word.", bad: true }); }
     setBusy(null);
   }
   async function reset() { if (!confirm("Kosongkan semua data dan lampiran tersimpan?")) return; f.reset(); setFilesState({}); await clearFiles(); setShowErr(false); }
@@ -88,8 +97,9 @@ export default function Page() {
         <div className="mx-auto flex max-w-6xl items-center gap-3">
           <div className="min-w-0 flex-1"><div className="h-2 overflow-hidden rounded-full bg-soft"><motion.div className="h-full bg-ok" animate={{ width: `${Math.min(done, 100)}%` }} /></div>
             <p className="mt-1 text-xs text-mute">Target {nT}/18 · Lampiran {nF}/18</p></div>
-          <button onClick={go} disabled={!!busy} className="flex items-center gap-2 rounded-xl bg-pri px-5 py-3 font-bold text-priink transition active:scale-95 disabled:opacity-60">
-            {busy ? <Loader2 className="animate-spin" size={18} /> : <FileDown size={18} />} Unduh PDF</button>
+          <button onClick={() => go("docx")} disabled={!!busy} className="flex items-center gap-2 rounded-xl border-2 border-pri px-3.5 py-2.5 font-bold text-pri transition active:scale-95 disabled:opacity-60"><FileText size={18} /> Word</button>
+          <button onClick={() => go("pdf")} disabled={!!busy} className="flex items-center gap-2 rounded-xl bg-pri px-4 py-3 font-bold text-priink transition active:scale-95 disabled:opacity-60">
+            {busy ? <Loader2 className="animate-spin" size={18} /> : <FileDown size={18} />} PDF</button>
         </div>
       </div>
     </div>
