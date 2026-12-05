@@ -532,8 +532,12 @@ video {
   margin-top: 0.25rem;
 }.mt-1\.5 {
   margin-top: 0.375rem;
+}.mt-2 {
+  margin-top: 0.5rem;
 }.mt-3 {
   margin-top: 0.75rem;
+}.mt-6 {
+  margin-top: 1.5rem;
 }.block {
   display: block;
 }.flex {
@@ -550,14 +554,20 @@ video {
   height: 1.75rem;
 }.h-full {
   height: 100%;
+}.min-h-screen {
+  min-height: 100vh;
 }.w-14 {
   width: 3.5rem;
 }.w-7 {
   width: 1.75rem;
 }.min-w-0 {
   min-width: 0px;
+}.max-w-3xl {
+  max-width: 48rem;
 }.max-w-6xl {
   max-width: 72rem;
+}.max-w-sm {
+  max-width: 24rem;
 }.flex-1 {
   flex: 1 1 0%;
 }.shrink-0 {
@@ -579,6 +589,8 @@ video {
   grid-template-columns: 2rem minmax(0,1fr);
 }.grid-cols-\[2rem_minmax\(0\2c 1fr\)_8rem_8rem_4\.5rem_14rem\] {
   grid-template-columns: 2rem minmax(0,1fr) 8rem 8rem 4.5rem 14rem;
+}.flex-col {
+  flex-direction: column;
 }.flex-wrap {
   flex-wrap: wrap;
 }.place-items-center {
@@ -597,6 +609,8 @@ video {
   gap: 0.5rem;
 }.gap-3 {
   gap: 0.75rem;
+}.gap-4 {
+  gap: 1rem;
 }.gap-x-3 {
   -moz-column-gap: 0.75rem;
        column-gap: 0.75rem;
@@ -614,6 +628,8 @@ video {
   overflow: hidden;
 }.break-all {
   word-break: break-all;
+}.rounded {
+  border-radius: 0.25rem;
 }.rounded-full {
   border-radius: 9999px;
 }.rounded-lg {
@@ -651,6 +667,9 @@ video {
   border-color: var(--pri);
 }.bg-acc {
   background-color: var(--acc);
+}.bg-blue-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(37 99 235 / var(--tw-bg-opacity));
 }.bg-card {
   background-color: var(--card);
 }.bg-ok {
@@ -665,6 +684,8 @@ video {
   padding: 0.75rem;
 }.p-4 {
   padding: 1rem;
+}.p-6 {
+  padding: 1.5rem;
 }.px-1 {
   padding-left: 0.25rem;
   padding-right: 0.25rem;
@@ -766,6 +787,14 @@ video {
   color: var(--pri);
 }.text-priink {
   color: var(--priink);
+}.text-red-600 {
+  --tw-text-opacity: 1;
+  color: rgb(220 38 38 / var(--tw-text-opacity));
+}.text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity));
+}.underline {
+  text-decoration-line: underline;
 }.antialiased {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -944,6 +973,12 @@ body{background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transpare
 
   .lg\:text-right {
     text-align: right;
+  }
+}
+@media (prefers-color-scheme: dark) {
+
+  .dark\:bg-transparent {
+    background-color: transparent;
   }
 }
 

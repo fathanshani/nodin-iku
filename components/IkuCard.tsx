@@ -1,10 +1,10 @@
 "use client";
 import { motion, AnimatePresence } from "framer-motion";
 import { Paperclip, X, CheckCircle2 } from "lucide-react";
-import { IKU, FilesMap, pn, pct, pctNum } from "@/lib/data";
+import { Item, FilesMap, pn, pct, pctNum, RELAX } from "@/lib/data";
 import { useForm } from "@/lib/store";
 
-type Props = { i: number; files: FilesMap; setFiles: (f: FilesMap) => void; showErr: boolean };
+type Props = { i: number; item: Item; files: FilesMap; setFiles: (f: FilesMap) => void; showErr: boolean };
 
 /** Enter = pindah ke kolom berikutnya (Target -> Capaian -> Target IKU berikutnya). */
 function nextOnEnter(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -15,9 +15,9 @@ function nextOnEnter(e: React.KeyboardEvent<HTMLInputElement>) {
 }
 
 /** Mobile: kartu dengan Target & Capaian berdampingan. Desktop (lg): satu baris horizontal. */
-export default function IkuCard({ i, files, setFiles, showErr }: Props) {
+export default function IkuCard({ i, item, files, setFiles, showErr }: Props) {
   const f = useForm();
-  const [name, sat, per] = IKU[i - 1];
+  const { name, sat, per, kode, dd } = item;
   const list = files[i] ?? [];
   const hasT = !!pn(f.t[i]), hasF = list.length > 0, p = pctNum(f, i);
   const add = (fl: FileList | null) => {
@@ -25,7 +25,7 @@ export default function IkuCard({ i, files, setFiles, showErr }: Props) {
     const ok = [...fl].filter((x) => x.type === "application/pdf" || x.type.startsWith("image/")).map((x) => ({ name: x.name, type: x.type, blob: x }));
     setFiles({ ...files, [i]: [...list, ...ok] });
   };
-  const bad = showErr && (!hasT || !hasF);
+  const bad = showErr && !RELAX && (!hasT || (dd && !hasF));
   const c2 = "col-start-2 lg:col-start-auto";
   return (
     <div id={`iku-${i}`} className={`grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-x-3 gap-y-2 rounded-xl border bg-card p-3 lg:grid-cols-[2rem_minmax(0,1fr)_8rem_8rem_4.5rem_14rem] lg:items-center lg:rounded-none lg:border-0 lg:px-4 ${bad ? "border-bad lg:bg-bad/5" : "border-line"}`}>
@@ -33,12 +33,13 @@ export default function IkuCard({ i, files, setFiles, showErr }: Props) {
       <div className="min-w-0">
         <p className="text-[15px] font-semibold leading-snug">{name}</p>
         <p className="mt-1 flex flex-wrap gap-1.5 text-xs text-mute">
-          <span className="rounded-full bg-soft px-2 py-0.5">{sat}</span><span className="rounded-full bg-soft px-2 py-0.5">{per}</span>
+          {kode && <span className="rounded-full bg-soft px-2 py-0.5 font-semibold text-pri">{kode}</span>}
+          <span className="rounded-full bg-soft px-2 py-0.5">{sat}</span>{per && <span className="rounded-full bg-soft px-2 py-0.5">{per}</span>}
         </p>
       </div>
       <div className={`${c2} grid grid-cols-2 gap-2 lg:contents`}>
         <div><label className="lbl">Target ({sat})</label>
-          <input data-nav className={`fld lg:text-right ${showErr && !hasT ? "err" : ""}`} inputMode="decimal" placeholder="Target" value={f.t[i] ?? ""} onKeyDown={nextOnEnter} onChange={(e) => f.setVal("t", i, e.target.value)} /></div>
+          <input data-nav className={`fld lg:text-right ${showErr && !RELAX && !hasT ? "err" : ""}`} inputMode="decimal" placeholder="Target" value={f.t[i] ?? ""} onKeyDown={nextOnEnter} onChange={(e) => f.setVal("t", i, e.target.value)} /></div>
         <div><label className="lbl">Capaian ({sat})</label>
           <input data-nav className="fld lg:text-right" inputMode="decimal" placeholder="Capaian" value={f.c[i] ?? ""} onKeyDown={nextOnEnter} onChange={(e) => f.setVal("c", i, e.target.value)} /></div>
       </div>
@@ -48,8 +49,8 @@ export default function IkuCard({ i, files, setFiles, showErr }: Props) {
         <span className="w-14 text-right text-sm font-bold lg:w-auto">{pct(f, i)}</span>
       </div>
       <div className={c2}>
-        <label className={`flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed py-2 text-sm font-semibold active:bg-soft ${hasF ? "border-ok text-ok" : "border-pri text-pri"} ${showErr && !hasF ? "!border-bad !text-bad" : ""}`}>
-          {hasF ? <CheckCircle2 size={16} /> : <Paperclip size={16} />} {hasF ? `${list.length} lampiran · tambah` : "Unggah lampiran"}
+        <label className={`flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed py-2 text-sm font-semibold active:bg-soft ${hasF ? "border-ok text-ok" : "border-pri text-pri"} ${showErr && !RELAX && dd && !hasF ? "!border-bad !text-bad" : ""}`}>
+          {hasF ? <CheckCircle2 size={16} /> : <Paperclip size={16} />} {hasF ? `${list.length} lampiran · tambah` : (dd ? "Unggah lampiran" : "Lampiran (opsional)")}
           <input type="file" multiple accept="application/pdf,image/*" hidden onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
         </label>
         <AnimatePresence>

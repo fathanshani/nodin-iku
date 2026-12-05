@@ -1,5 +1,5 @@
 import { PDFDocument, StandardFonts, rgb, PDFFont } from "pdf-lib";
-import { IKU, UPT, Form, FilesMap, fullName, fmtDate } from "./data";
+import { Form, FilesMap, satkerOf, itemsOf, fmtDate } from "./data";
 
 async function toJpeg(b: Blob) {
   const bm = await createImageBitmap(b), c = document.createElement("canvas"); c.width = bm.width; c.height = bm.height;
@@ -14,17 +14,19 @@ function wrap(t: string, font: PDFFont, size: number, max: number) {
 
 /** notaPdf = hasil konversi template DOCX; bila null, hanya lampiran yang digabung. */
 export async function generatePdf(f: Form, files: FilesMap, notaPdf: ArrayBuffer | null, onProgress?: (i: number) => void): Promise<{ bytes: Uint8Array; name: string }> {
-  const u = UPT[+f.upt], nm = fullName(u), out = await PDFDocument.create();
+  const sk = satkerOf(f)!, nm = sk.full, items = itemsOf(f), out = await PDFDocument.create();
   if (notaPdf) { const n = await PDFDocument.load(notaPdf); (await out.copyPages(n, n.getPageIndices())).forEach((p) => out.addPage(p)); }
   const fR = await out.embedFont(StandardFonts.Helvetica), fB = await out.embedFont(StandardFonts.HelveticaBold);
-  for (let i = 1; i <= 18; i++) {
+  for (let i = 1; i <= items.length; i++) {
     onProgress?.(i);
+    // Lampiran opsional (tidak diunggah & tidak wajib) -> tanpa halaman sampul.
+    if (!(files[i] ?? []).length && !items[i - 1].dd) continue;
     const p = out.addPage([595.28, 841.89]); let y = 790;
     p.drawText("Lampiran Nota Dinas", { x: 56, y, size: 12, font: fB }); y -= 18;
     p.drawText("Nomor", { x: 56, y, size: 12, font: fR }); p.drawText(": " + f.no, { x: 130, y, size: 12, font: fR }); y -= 18;
     p.drawText("Tanggal", { x: 56, y, size: 12, font: fR }); p.drawText(": " + fmtDate(f.tgl), { x: 130, y, size: 12, font: fR });
     p.drawText(`DATA DUKUNG IKU ${i}`, { x: 56, y: y - 30, size: 18, font: fB });
-    wrap(IKU[i - 1][0], fR, 12, 480).forEach((l, k) => p.drawText(l, { x: 56, y: y - 54 - k * 16, size: 12, font: fR, color: rgb(0.3, 0.3, 0.3) }));
+    wrap(items[i - 1].name, fR, 12, 480).forEach((l, k) => p.drawText(l, { x: 56, y: y - 54 - k * 16, size: 12, font: fR, color: rgb(0.3, 0.3, 0.3) }));
     for (const file of files[i] ?? []) {
       if (file.type === "application/pdf") {
         const src = await PDFDocument.load(await file.blob.arrayBuffer(), { ignoreEncryption: true });
