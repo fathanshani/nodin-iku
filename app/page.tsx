@@ -4,36 +4,41 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FileDown, FileText, Loader2, RotateCcw } from "lucide-react";
 import IkuCard from "@/components/IkuCard";
 import { useForm, loadFiles, saveFiles, clearFiles } from "@/lib/store";
+import { useConfigMeta, loadConfig } from "@/lib/configStore";
 import ThemeToggle from "@/components/ThemeToggle";
-import { SATKER, FilesMap, satkerOf, itemsOf, defaultTargets, pn, RELAX } from "@/lib/data";
+import { getSatker, FilesMap, satkerOf, itemsOf, defaultTargets, legacyItemIds, pn, RELAX } from "@/lib/data";
 
 export default function Page() {
   const f = useForm();
+  useConfigMeta((s) => s.rev); // render ulang saat konfigurasi (dari cache/server) berganti
   const [files, setFilesState] = useState<FilesMap>({});
   const [ready, setReady] = useState(false);
   const [showErr, setShowErr] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ t: string; bad?: boolean } | null>(null);
 
-  useEffect(() => { useForm.persist.rehydrate(); loadFiles().then((x) => { setFilesState(x); setReady(true); }); }, []);
+  useEffect(() => {
+    loadConfig();
+    Promise.resolve(useForm.persist.rehydrate()).then(() => loadFiles(legacyItemIds(useForm.getState().satker))).then((x) => { setFilesState(x); setReady(true); });
+  }, []);
   useEffect(() => { if (!msg) return; const id = setTimeout(() => setMsg(null), 5000); return () => clearTimeout(id); }, [msg]);
   const setFiles = (x: FilesMap) => { setFilesState(x); saveFiles(x); };
 
   const sk = satkerOf(f), items = itemsOf(f), N = items.length, D = items.filter((x) => x.dd).length;
-  const nT = items.filter((_, k) => pn(f.t[k + 1])).length;
-  const nF = items.filter((x, k) => x.dd && (files[k + 1] ?? []).length).length;
+  const nT = items.filter((x) => pn(f.t[x.id])).length;
+  const nF = items.filter((x) => x.dd && (files[x.id] ?? []).length).length;
   const head = [!!f.tw, !!sk, !!f.no.trim(), !!f.tgl, !!f.kat.trim()];
   const done = Math.round(((nT + nF + head.filter(Boolean).length * 3.6) / (N + D + 18)) * 100);
 
   /** Ganti satker. Bila jenis IKU-nya berbeda (UPT / tiap direktorat), isian dikosongkan (dengan konfirmasi bila sudah ada data). */
   function pickSatker(v: string) {
-    const next = v === "" ? null : SATKER[+v];
+    const next = v === "" ? null : getSatker().find((x) => x.id === v) ?? null;
     if (!next || !sk || sk.profile === next.profile) {
       f.patch(next && !sk ? { satker: v, t: defaultTargets(next.profile), c: {} } : { satker: v });
       return;
     }
     const def = defaultTargets(sk.profile);
-    const dirty = Object.values(f.c).some(Boolean) || Object.values(files).some((x) => x.length) || Object.entries(f.t).some(([k, x]) => x !== (def[+k] ?? ""));
+    const dirty = Object.values(f.c).some(Boolean) || Object.values(files).some((x) => x.length) || Object.entries(f.t).some(([k, x]) => x !== (def[k] ?? ""));
     if (dirty && !confirm("Format IKU satker ini berbeda. Target, Capaian, dan lampiran yang sudah diisi akan dikosongkan. Lanjutkan?")) return;
     f.patch({ satker: v, t: defaultTargets(next.profile), c: {} }); setFiles({}); setShowErr(false);
   }
@@ -43,7 +48,7 @@ export default function Page() {
     const headErr = (RELAX ? head.slice(0, 2) : head).findIndex((x) => !x);
     if (headErr >= 0) { setMsg({ t: "Lengkapi informasi surat terlebih dulu.", bad: true }); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     // Word hanya memuat nota, jadi lampiran hanya diwajibkan untuk PDF.
-    const miss = RELAX ? -1 : items.findIndex((x, k) => !pn(f.t[k + 1]) || (kind === "pdf" && x.dd && !(files[k + 1] ?? []).length));
+    const miss = RELAX ? -1 : items.findIndex((x) => !pn(f.t[x.id]) || (kind === "pdf" && x.dd && !(files[x.id] ?? []).length));
     if (miss >= 0) { setMsg({ t: `IKU ${miss + 1} belum lengkap (Target${kind === "pdf" && items[miss].dd ? " dan lampiran" : ""} wajib).`, bad: true }); setTimeout(() => document.getElementById(`iku-${miss + 1}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 350); return; }
     const save = (data: Uint8Array, type: string, name: string) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
     try {
@@ -91,8 +96,8 @@ export default function Page() {
             <div><label className="lbl !not-sr-only">Nama Satker</label>
               <select className={"fld" + err(!!sk)} value={f.satker} onChange={(e) => pickSatker(e.target.value)}>
                 <option value="">— Pilih Satker —</option>
-                <optgroup label="UPT">{SATKER.map((x, i) => x.group === "UPT" && <option key={i} value={i}>{x.n}</option>)}</optgroup>
-                <optgroup label="Direktorat & Sekretariat">{SATKER.map((x, i) => x.group !== "UPT" && <option key={i} value={i}>{x.n}</option>)}</optgroup></select></div>
+                <optgroup label="UPT">{getSatker().map((x) => x.group === "UPT" && <option key={x.id} value={x.id}>{x.n}</option>)}</optgroup>
+                <optgroup label="Direktorat & Sekretariat">{getSatker().map((x) => x.group !== "UPT" && <option key={x.id} value={x.id}>{x.n}</option>)}</optgroup></select></div>
             <div><label className="lbl !not-sr-only">Nomor Surat</label><input className={"fld" + err(!!f.no.trim())} value={f.no} onChange={(e) => f.patch({ no: e.target.value })} placeholder="mis. 123/DJPT.5/PL.510/IV/2027" /></div>
             <div><label className="lbl !not-sr-only">Tanggal Surat</label><input type="date" className={"fld" + err(!!f.tgl)} value={f.tgl} onChange={(e) => f.patch({ tgl: e.target.value })} /></div>
             <div className="sm:col-span-2 lg:col-span-2"><label className="lbl !not-sr-only">Nama Ketua Tim Kerja Dukungan Manajemen</label><input className={"fld" + err(!!f.kat.trim())} value={f.kat} onChange={(e) => f.patch({ kat: e.target.value })} placeholder="Nama lengkap + gelar" /></div>
@@ -104,7 +109,7 @@ export default function Page() {
           <span>No</span><span>Indikator Kinerja (IKU)</span><span className="text-right">Target</span><span className="text-right">Capaian</span><span className="text-right">%</span><span>Data dukung</span></div>
         <div className="space-y-3 lg:space-y-0 lg:divide-y lg:divide-line lg:rounded-b-xl lg:border lg:border-line lg:bg-card">
           {!sk && <p className="p-4 text-center text-sm text-mute">Pilih Satker untuk menampilkan daftar IKU.</p>}
-          {ready && items.map((it, k) => <IkuCard key={sk!.profile + k} i={k + 1} item={it} files={files} setFiles={setFiles} showErr={showErr} />)}
+          {ready && items.map((it, k) => <IkuCard key={sk!.profile + it.id} i={k + 1} item={it} files={files} setFiles={setFiles} showErr={showErr} />)}
         </div>
         <button onClick={reset} className="mx-auto flex items-center gap-1.5 py-2 text-sm text-mute"><RotateCcw size={14} /> Kosongkan form</button>
       </main>

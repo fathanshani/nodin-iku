@@ -1,45 +1,116 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { ExternalLink } from "lucide-react";
+import { supabase } from "@/lib/supabase";
 import { useAdmin, getToken } from "@/lib/useAdmin";
+import { Config, validateConfig } from "@/lib/config";
+import type { Edit } from "@/lib/configEdit";
+import ProfilTab from "@/components/admin/ProfilTab";
+import SatkerTab from "@/components/admin/SatkerTab";
+import TembusanTab from "@/components/admin/TembusanTab";
+import RiwayatTab from "@/components/admin/RiwayatTab";
 
-type V = { id: number; note: string | null; created_at: string };
+const TABS = ["Profil & IKU", "Satker", "Tembusan", "Riwayat"] as const;
+type Msg = { t: string; bad?: boolean; list?: string[] };
 
-// Halaman uji: memastikan login + hak admin + akses tulis berfungsi.
-// Editor tabel IKU/satker/tembusan dibangun di atas halaman ini.
 export default function AdminHome() {
   const router = useRouter();
   const { state, signOut } = useAdmin();
-  const [versions, setVersions] = useState<V[]>([]);
+  const [cfg, setCfg] = useState<Config | null>(null);     // draf yang sedang diedit
+  const [saved, setSaved] = useState<Config | null>(null); // versi aktif di database
+  const [version, setVersion] = useState<number | null>(null);
+  const [tab, setTab] = useState<(typeof TABS)[number]>(TABS[0]);
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<Msg | null>(null);
 
   useEffect(() => { if (state.status === "out") router.replace("/admin/login"); }, [state.status, router]);
 
+  const load = useCallback(async () => {
+    const { data, error } = await supabase.from("config_versions").select("id,data").order("id", { ascending: false }).limit(1).single();
+    if (error || !data) return setMsg({ t: "Gagal memuat konfigurasi: " + (error?.message ?? "kosong"), bad: true });
+    setCfg(structuredClone(data.data as Config)); setSaved(data.data as Config); setVersion(data.id);
+  }, []);
+  useEffect(() => { if (state.status === "admin") load(); }, [state.status, load]);
+
+  const dirty = useMemo(() => !!cfg && !!saved && JSON.stringify(cfg) !== JSON.stringify(saved), [cfg, saved]);
+  const errors = useMemo(() => (cfg ? validateConfig(cfg) : []), [cfg]);
   useEffect(() => {
-    if (state.status !== "admin") return;
-    (async () => {
+    if (!dirty) return;
+    const h = (e: BeforeUnloadEvent) => { e.preventDefault(); };
+    window.addEventListener("beforeunload", h);
+    return () => window.removeEventListener("beforeunload", h);
+  }, [dirty]);
+
+  const edit: Edit = (fn) => setCfg((prev) => { if (!prev) return prev; const c = structuredClone(prev); fn(c); return c; });
+
+  async function save(data: Config, noteText: string) {
+    setBusy(true); setMsg(null);
+    try {
       const token = await getToken();
-      const r = await fetch("/api/admin/config", { headers: { Authorization: `Bearer ${token}` } });
-      const j = await r.json();
-      setVersions(j.versions ?? []);
-    })();
-  }, [state.status]);
+      const r = await fetch("/api/admin/config", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ data, note: noteText, baseVersion: version }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 409) setMsg({ t: "Ada versi yang lebih baru dari admin lain. Muat ulang halaman ini, lalu ulangi perubahan Anda.", bad: true });
+      else if (r.status === 422) setMsg({ t: "Perubahan tidak valid.", bad: true, list: j.errors });
+      else if (!r.ok) setMsg({ t: "Gagal menyimpan: " + (j.detail ?? j.error ?? r.status), bad: true });
+      else { await load(); setNote(""); setMsg({ t: `Tersimpan sebagai versi #${j.version}. Pengguna melihatnya setelah memuat ulang halaman aplikasi.` }); }
+    } catch { setMsg({ t: "Gagal menyimpan: tidak ada koneksi.", bad: true }); }
+    setBusy(false);
+  }
+
+  async function restore(id: number) {
+    if (!confirm(`Pulihkan versi #${id}? Salinannya akan disimpan sebagai versi terbaru.` + (dirty ? " Perubahan di draf yang belum disimpan akan dibuang." : ""))) return;
+    const { data, error } = await supabase.from("config_versions").select("data").eq("id", id).single();
+    if (error || !data) return setMsg({ t: "Gagal memuat versi #" + id, bad: true });
+    await save(data.data as Config, `Pulihkan versi #${id}`);
+  }
 
   if (state.status === "loading" || state.status === "out") return <p className="p-6">Memuat...</p>;
   if (state.status === "denied")
     return <main className="p-6"><p>Akun {state.email} bukan admin.</p><button onClick={signOut} className="mt-3 underline">Keluar</button></main>;
+  if (!cfg || !saved) return <main className="p-6"><p>Memuat konfigurasi…</p>{msg && <p className="mt-2 text-bad">{msg.t}</p>}</main>;
 
   return (
-    <main className="mx-auto max-w-3xl p-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">Admin</h1>
-        <div className="text-sm">{state.email} · <button onClick={signOut} className="underline">Keluar</button></div>
+    <div className="pb-44">
+      <header className="border-b-4 border-acc bg-pri px-4 py-4 text-priink">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+          <h1 className="font-serif text-lg font-bold">Admin · Data Master IKU</h1>
+          <div className="flex items-center gap-3 text-sm">
+            <a href="/" target="_blank" rel="noreferrer" className="flex items-center gap-1 underline"><ExternalLink size={14} /> Buka aplikasi</a>
+            <span>{state.email}</span>
+            <button onClick={signOut} className="underline">Keluar</button>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-7xl space-y-4 px-3 py-4">
+        <nav className="flex flex-wrap gap-2">
+          {TABS.map((t) => (
+            <button key={t} onClick={() => setTab(t)} className={`rounded-lg border px-4 py-2 text-sm font-bold ${tab === t ? "border-pri bg-pri text-priink" : "border-line bg-card"}`}>{t}</button>
+          ))}
+        </nav>
+        {tab === "Profil & IKU" && <ProfilTab cfg={cfg} edit={edit} />}
+        {tab === "Satker" && <SatkerTab cfg={cfg} edit={edit} />}
+        {tab === "Tembusan" && <TembusanTab cfg={cfg} edit={edit} />}
+        {tab === "Riwayat" && <RiwayatTab saved={saved} version={version} busy={busy} onRestore={restore} />}
+      </main>
+
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card px-3 pb-[calc(env(safe-area-inset-bottom)+10px)] pt-2.5">
+        <div className="mx-auto max-w-7xl space-y-2">
+          {msg && <div className={`text-sm font-medium ${msg.bad ? "text-bad" : "text-ok"}`}>{msg.t}{msg.list && <ul className="list-disc pl-5 font-normal">{msg.list.slice(0, 5).map((l, i) => <li key={i}>{l}</li>)}</ul>}</div>}
+          {dirty && errors.length > 0 && (
+            <div className="text-sm text-bad"><b>{errors.length} masalah</b> harus diperbaiki sebelum menyimpan:
+              <ul className="list-disc pl-5">{errors.slice(0, 3).map((e, i) => <li key={i}>{e}</li>)}{errors.length > 3 && <li>…dan {errors.length - 3} lainnya</li>}</ul></div>
+          )}
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-sm text-mute">Versi aktif #{version}{dirty ? " · ada perubahan belum disimpan" : ""}</span>
+            <input className="fld !w-auto min-w-[14rem] flex-1 !py-2 !text-sm" placeholder="Catatan perubahan (opsional)" maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />
+            <button disabled={!dirty || busy} onClick={() => { if (confirm("Buang semua perubahan yang belum disimpan?")) { setCfg(structuredClone(saved)); setMsg(null); } }} className="rounded-lg border border-line px-3 py-2 text-sm disabled:opacity-40">Buang perubahan</button>
+            <button disabled={!dirty || busy || errors.length > 0} onClick={() => save(cfg, note)} className="rounded-xl bg-pri px-5 py-2.5 font-bold text-priink disabled:opacity-40">{busy ? "Menyimpan…" : "Simpan versi baru"}</button>
+          </div>
+        </div>
       </div>
-      <h2 className="mt-6 font-medium">Riwayat versi</h2>
-      <ul className="mt-2 text-sm">
-        {versions.map((v) => (
-          <li key={v.id}>#{v.id} · {new Date(v.created_at).toLocaleString("id-ID")} · {v.note ?? "-"}</li>
-        ))}
-      </ul>
-    </main>
+    </div>
   );
 }

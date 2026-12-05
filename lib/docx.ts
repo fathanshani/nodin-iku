@@ -1,5 +1,5 @@
 import JSZip from "jszip";
-import { Form, satkerOf, itemsOf, profileOf, fmtDate, pn, fmt, pct, yearOf } from "./data";
+import { Form, Satker, satkerOf, itemsOf, profileOf, tembusanOf, fmtDate, pn, fmt, pct, yearOf, DEFAULT_CONFIG } from "./data";
 
 const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 const els = (n: Element | Document, tag: string) => Array.from(n.getElementsByTagNameNS(W, tag));
@@ -7,16 +7,16 @@ const kids = (n: Element, tag: string) => Array.from(n.childNodes).filter((c) =>
 
 function values(f: Form): Record<string, string> {
   const sk = satkerOf(f)!, items = itemsOf(f), tw = "Triwulan " + f.tw;
-  const have = items.filter((_, k) => pn(f.c[k + 1]) !== null).length;
+  const have = items.filter((it) => pn(f.c[it.id]) !== null).length;
   const v: Record<string, string> = {
     No_Surat: f.no, Nama_UPT: sk.full, Nama_Satker: sk.full, Triwulan: tw, Tahun: yearOf(f), Tgl_Surat: fmtDate(f.tgl),
     Memiliki_Capaian: String(have), Belum_Capaian: String(items.length - have), Nama_Katimja_Dukman: f.kat,
   };
-  items.forEach((_, k) => {
-    const i = k + 1, t = pn(f.t[i]), c = pn(f.c[i]);
+  items.forEach((it, k) => {
+    const i = k + 1, t = pn(f.t[it.id]), c = pn(f.c[it.id]);
     v[`IKU${i}_Target`] = t === null ? "-" : fmt(t);
     v[`IKU${i}_Capaian`] = c === null ? "-" : fmt(c);
-    v[`IKU${i}_%Capaian`] = pct(f, i);
+    v[`IKU${i}_%Capaian`] = pct(f, it);
   });
   return v;
 }
@@ -65,6 +65,27 @@ function buildTable(doc: Document, f: Form) {
   });
 }
 
+/**
+ * Bentuk ulang daftar Tembusan sesuai konfigurasi aktif (bisa diubah admin).
+ * Paragraf tembusan di template dikenali dari teks bawaannya, lalu diganti salinan paragraf pertama
+ * (penomoran otomatis Word ikut menyesuaikan).
+ */
+function buildTembusan(doc: Document, sk: Satker) {
+  const txtOf = (p: Element) => els(p, "t").map((t) => t.textContent || "").join("").trim();
+  const old = els(doc, "p").filter((p) => DEFAULT_CONFIG.tembusan.includes(txtOf(p)));
+  if (!old.length) return;
+  const proto = old[0], parent = proto.parentNode!;
+  tembusanOf(sk).forEach((text) => {
+    const p = proto.cloneNode(true) as Element;
+    p.removeAttribute("w14:paraId"); p.removeAttribute("w14:textId");
+    const ts = els(p, "t");
+    ts[0].textContent = text; ts[0].setAttribute("xml:space", "preserve");
+    ts.slice(1).forEach((t) => (t.textContent = ""));
+    parent.insertBefore(p, proto);
+  });
+  old.forEach((p) => p.parentNode!.removeChild(p));
+}
+
 /** Isi template .docx (format & font asli tetap). */
 export async function fillDocx(buf: ArrayBuffer, f: Form): Promise<Uint8Array> {
   const zip = await JSZip.loadAsync(buf);
@@ -72,9 +93,8 @@ export async function fillDocx(buf: ArrayBuffer, f: Form): Promise<Uint8Array> {
   const doc = new DOMParser().parseFromString(xml, "application/xml");
   const sk = satkerOf(f)!, v = values(f), N = itemsOf(f).length;
   buildTable(doc, f);
-  const txtOf = (p: Element) => els(p, "t").map((t) => t.textContent || "").join("").trim();
-  // Tembusan: penerima surat sendiri tidak dicantumkan (penomoran otomatis Word ikut menyesuaikan).
-  if (sk.self) els(doc, "p").forEach((p) => { if (txtOf(p) === sk.self) p.parentNode!.removeChild(p); });
+  // Tembusan: daftar dari konfigurasi; penerima surat sendiri tidak dicantumkan.
+  buildTembusan(doc, sk);
   els(doc, "p").forEach((p) => {
     const ts = els(p, "t");
     if (!ts.length) return;

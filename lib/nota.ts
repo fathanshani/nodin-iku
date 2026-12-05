@@ -65,7 +65,7 @@ export function buildNota(f: Form): ArrayBuffer {
   
 
   // ---- Pembuka & butir 1 ----
-  const have = items.filter((_, k) => pn(f.c[k + 1]) !== null).length;
+  const have = items.filter((it) => pn(f.c[it.id]) !== null).length;
   y = para(`Dalam rangka pelaksanaan kegiatan dan anggaran ${nm} ${tw} Tahun ${yr}, bersama ini dengan hormat kami laporkan hal-hal sebagai berikut:`, 100.35, ML, y + 16.05, LH_S);
   y += 21.8; set(12); txt("1.", ML, y, 12);
   y = para(`Dari total ${N} Indikator Kinerja (IKU), terdapat ${have} IKU yang telah memiliki capaian pada ${tw}, serta ${N - have} IKU yang belum dilakukan pengukuran karena belum memasuki periode pengukuran. Adapun pencapaian IKU tersebut dirinci sebagai berikut:`, 90, 90, y, LH_L);
@@ -85,8 +85,8 @@ export function buildNota(f: Form): ArrayBuffer {
   let T = y + 24.1, R = header(T);
   set(10);
   items.forEach((r, k) => {
-    const i = k + 1, t = pn(f.t[i]), c = pn(f.c[i]);
-    const cells = [String(i), r.name, r.sat, ...(hasPer ? [r.per ?? ""] : []), t === null ? "-" : fmt(t), c === null ? "-" : fmt(c), pct(f, i)];
+    const i = k + 1, t = pn(f.t[r.id]), c = pn(f.c[r.id]);
+    const cells = [String(i), r.name, r.sat, ...(hasPer ? [r.per ?? ""] : []), t === null ? "-" : fmt(t), c === null ? "-" : fmt(c), pct(f, r)];
     set(10);
     const wrapped = cells.map((s, ci) => d.splitTextToSize(s, X[ci + 1] - X[ci] - 2 * PAD - (ci === 1 ? 1.7 : 0)) as string[]);
     const n = Math.max(...wrapped.map((w) => w.length)), h = n * 11.5 + 4;

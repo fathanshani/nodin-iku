@@ -17,13 +17,13 @@ function nextOnEnter(e: React.KeyboardEvent<HTMLInputElement>) {
 /** Mobile: kartu dengan Target & Capaian berdampingan. Desktop (lg): satu baris horizontal. */
 export default function IkuCard({ i, item, files, setFiles, showErr }: Props) {
   const f = useForm();
-  const { name, sat, per, kode, dd } = item;
-  const list = files[i] ?? [];
-  const hasT = !!pn(f.t[i]), hasF = list.length > 0, p = pctNum(f, i);
+  const { id, name, sat, per, kode, dd } = item; // i = nomor tampilan; kunci isian = id IKU
+  const list = files[id] ?? [];
+  const hasT = !!pn(f.t[id]), hasF = list.length > 0, p = pctNum(f, item);
   const add = (fl: FileList | null) => {
     if (!fl) return;
     const ok = [...fl].filter((x) => x.type === "application/pdf" || x.type.startsWith("image/")).map((x) => ({ name: x.name, type: x.type, blob: x }));
-    setFiles({ ...files, [i]: [...list, ...ok] });
+    setFiles({ ...files, [id]: [...list, ...ok] });
   };
   const bad = showErr && !RELAX && (!hasT || (dd && !hasF));
   const c2 = "col-start-2 lg:col-start-auto";
@@ -39,14 +39,14 @@ export default function IkuCard({ i, item, files, setFiles, showErr }: Props) {
       </div>
       <div className={`${c2} grid grid-cols-2 gap-2 lg:contents`}>
         <div><label className="lbl">Target ({sat})</label>
-          <input data-nav className={`fld lg:text-right ${showErr && !RELAX && !hasT ? "err" : ""}`} inputMode="decimal" placeholder="Target" value={f.t[i] ?? ""} onKeyDown={nextOnEnter} onChange={(e) => f.setVal("t", i, e.target.value)} /></div>
+          <input data-nav className={`fld lg:text-right ${showErr && !RELAX && !hasT ? "err" : ""}`} inputMode="decimal" placeholder="Target" value={f.t[id] ?? ""} onKeyDown={nextOnEnter} onChange={(e) => f.setVal("t", id, e.target.value)} /></div>
         <div><label className="lbl">Capaian ({sat})</label>
-          <input data-nav className="fld lg:text-right" inputMode="decimal" placeholder="Capaian" value={f.c[i] ?? ""} onKeyDown={nextOnEnter} onChange={(e) => f.setVal("c", i, e.target.value)} /></div>
+          <input data-nav className="fld lg:text-right" inputMode="decimal" placeholder="Capaian" value={f.c[id] ?? ""} onKeyDown={nextOnEnter} onChange={(e) => f.setVal("c", id, e.target.value)} /></div>
       </div>
       <div className={`${c2} flex items-center gap-2 lg:block`}>
         <span className="text-xs font-semibold text-mute lg:hidden">% Capaian</span>
         <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-soft lg:hidden"><motion.span className="block h-full rounded-full bg-acc" animate={{ width: `${Math.min(p ?? 0, 100)}%` }} /></span>
-        <span className="w-14 text-right text-sm font-bold lg:w-auto">{pct(f, i)}</span>
+        <span className="w-14 text-right text-sm font-bold lg:w-auto">{pct(f, item)}</span>
       </div>
       <div className={c2}>
         <label className={`flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed py-2 text-sm font-semibold active:bg-soft ${hasF ? "border-ok text-ok" : "border-pri text-pri"} ${showErr && !RELAX && dd && !hasF ? "!border-bad !text-bad" : ""}`}>
@@ -57,7 +57,7 @@ export default function IkuCard({ i, item, files, setFiles, showErr }: Props) {
           {list.map((x, j) => (
             <motion.div key={x.name + j} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-1.5 flex items-center justify-between gap-2 rounded-md bg-soft px-2.5 py-1.5 text-xs">
               <span className="min-w-0 break-all">{x.name}</span>
-              <button aria-label="Hapus" className="shrink-0 text-bad" onClick={() => setFiles({ ...files, [i]: list.filter((_, k) => k !== j) })}><X size={16} /></button>
+              <button aria-label="Hapus" className="shrink-0 text-bad" onClick={() => setFiles({ ...files, [id]: list.filter((_, k) => k !== j) })}><X size={16} /></button>
             </motion.div>
           ))}
         </AnimatePresence>

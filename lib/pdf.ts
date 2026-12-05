@@ -20,14 +20,15 @@ export async function generatePdf(f: Form, files: FilesMap, notaPdf: ArrayBuffer
   for (let i = 1; i <= items.length; i++) {
     onProgress?.(i);
     // Lampiran opsional (tidak diunggah & tidak wajib) -> tanpa halaman sampul.
-    if (!(files[i] ?? []).length && !items[i - 1].dd) continue;
+    const it = items[i - 1], list = files[it.id] ?? [];
+    if (!list.length && !it.dd) continue;
     const p = out.addPage([595.28, 841.89]); let y = 790;
     p.drawText("Lampiran Nota Dinas", { x: 56, y, size: 12, font: fB }); y -= 18;
     p.drawText("Nomor", { x: 56, y, size: 12, font: fR }); p.drawText(": " + f.no, { x: 130, y, size: 12, font: fR }); y -= 18;
     p.drawText("Tanggal", { x: 56, y, size: 12, font: fR }); p.drawText(": " + fmtDate(f.tgl), { x: 130, y, size: 12, font: fR });
     p.drawText(`DATA DUKUNG IKU ${i}`, { x: 56, y: y - 30, size: 18, font: fB });
-    wrap(items[i - 1].name, fR, 12, 480).forEach((l, k) => p.drawText(l, { x: 56, y: y - 54 - k * 16, size: 12, font: fR, color: rgb(0.3, 0.3, 0.3) }));
-    for (const file of files[i] ?? []) {
+    wrap(it.name, fR, 12, 480).forEach((l, k) => p.drawText(l, { x: 56, y: y - 54 - k * 16, size: 12, font: fR, color: rgb(0.3, 0.3, 0.3) }));
+    for (const file of list) {
       if (file.type === "application/pdf") {
         const src = await PDFDocument.load(await file.blob.arrayBuffer(), { ignoreEncryption: true });
         (await out.copyPages(src, src.getPageIndices())).forEach((x) => out.addPage(x));

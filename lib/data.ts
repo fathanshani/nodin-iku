@@ -1,76 +1,65 @@
-export type Item = { kode?: string; name: string; sat: string; per?: string; target?: string; dd: boolean };
+import type { Config } from "./config";
+import DEFAULT from "./default-config.json";
+
+// Tipe runtime (dipakai UI, nota, Word, PDF). Dibentuk dari Config lewat compile().
+export type Item = { id: string; kode?: string; name: string; sat: string; per?: string; target?: string; dd: boolean };
 export type Profile = { key: string; hasPer: boolean; items: Item[] };
-export type Satker = { n: string; group: "UPT" | "DIT" | "SET"; j: string; k?: string; p?: string; full: string; profile: string; to: string; self?: string };
-export type Form = { tw: string; satker: string; no: string; tgl: string; kat: string; t: Record<number, string>; c: Record<number, string> };
+export type Satker = { id: string; n: string; group: "UPT" | "DIT" | "SET"; j: string; k?: string; p?: string; full: string; profile: string; to: string; self?: string };
+/** t / c / lampiran memakai id IKU (stabil), bukan nomor urut. satker = id satker. */
+export type Form = { tw: string; satker: string; no: string; tgl: string; kat: string; t: Record<string, string>; c: Record<string, string> };
 export type StoredFile = { name: string; type: string; blob: Blob };
-export type FilesMap = Record<number, StoredFile[]>;
+export type FilesMap = Record<string, StoredFile[]>;
 export const EMPTY: Form = { tw: "", satker: "", no: "", tgl: "", kat: "", t: {}, c: {} };
 
-// ---------- Profil IKU ----------
-// UPT: 18 IKU, semua wajib lampiran. Direktorat/Sekretariat: dari IKU_direktorat_2026.xlsx
-// (dd = true bila di Excel indikator tsb punya baris "Data Dukung" -> lampiran wajib; lainnya opsional).
-const UPT_ITEMS: [string, string, string][] = [
-["Penerimaan PNBP Non SDA","Juta Rupiah","Triwulanan"],["Volume produksi perikanan tangkap","Ton","Triwulanan"],
-["Persentase permohonan pengusahaan yang dianalisa dan/atau dievaluasi","Persen","Tahunan"],["Tingkat Kinerja Pelabuhan","Nilai","Triwulanan"],
-["Tingkat Pelayanan Kesyahbandaran","Persen","Tahunan"],["Persentase Pengendalian Pengembangan Fasilitas","Persen","Tahunan"],
-["Nilai Pengendalian Lingkungan","Nilai","Triwulanan"],["Kapal Perikanan izin daerah yang memenuhi ketentuan","Kapal","Triwulanan"],
-["Tingkat Pemenuhan Persyaratan Bekerja Awak Kapal Perikanan (Nilai)","Nilai","Semesteran"],
-["Nilai Pembangunan Zona integritas menuju Wilayah Bebas dari Korupsi (WBK)","Nilai","Tahunan"],
-["Persentase Rekomendasi Hasil Pengawasan yang Dimanfaatkan untuk Perbaikan Kinerja","Persen","Triwulanan"],
-["Nilai PM SAKIP","Nilai","Tahunan"],["Indeks Profesionalitas ASN","Indeks","Semesteran"],
-["Persentase Rencana Umum Pengadaan PBJ yang Diumumkan pada SIRUP","Persen","Triwulanan"],["Persentase Pengelolaan BMN","Persen","Tahunan"],
-["Nilai IKPA","Nilai","Semesteran"],["Nilai Kinerja Perencanaan Anggaran","Nilai","Tahunan"],["Nilai Survei Kepuasan Masyarakat lingkup","Indeks","Triwulanan"]];
+/** Konfigurasi bawaan (cadangan bila server/database tidak bisa dijangkau). Isinya sama dengan data awal di Supabase. */
+export const DEFAULT_CONFIG = DEFAULT as unknown as Config;
 
-const DIR_ITEMS: Record<string, Item[]> = {"PSDI": [{"kode": "IKSK.01", "name": "Persentase WPPNRI yang telah dilaksanakan perhitungan alokasi kuotanya (persen)", "sat": "Persen", "target": "100", "dd": false}, {"kode": "IKSK.02", "name": "Persentase kapal penangkap ikan yang menyampaikan logbook penangkapan ikan (persen)", "sat": "Persen", "target": "75", "dd": true}, {"kode": "IKSK.03", "name": "Tingkat kualitas laporan pemantauan di atas kapal penangkap ikan dan kapal pengangkut ikan (nilai)", "sat": "Nilai", "target": "86,5", "dd": false}, {"kode": "IKSK.04", "name": "Persentase hari layar pemantauan di atas kapal penangkap ikan dan kapal pengangkut ikan (persen)", "sat": "Persen", "target": "100", "dd": false}, {"kode": "IKSK.05", "name": "Persentase kapal penangkap ikan dan kapal pengangkut ikan yang terdaftar di RFMO'S yang dilakukan pemantauan (persen)", "sat": "Persen", "target": "100", "dd": false}, {"kode": "IKSK.06", "name": "Persentase posisi/rekomendasi/prakarsa Indonesia di bidang pengelolaan sumber daya ikan beruaya jauh yang diterima di forum regional (persen)", "sat": "Persen", "target": "100", "dd": false}, {"kode": "IKSK.07", "name": "Persentase pelaksanaan pengelolaan sumber daya ikan di laut teritorial dan perairan kepulauan (persen)", "sat": "Persen", "target": "81", "dd": false}, {"kode": "IKSK.08", "name": "Persentase harvest strategy di laut teritorial dan perairan kepulauan yang disusun (persen)", "sat": "Persen", "target": "77", "dd": false}, {"kode": "IKSK.09", "name": "Persentase pelaksanaan kerjasama bilateral, multilateral, dan regional pengelolaan sumber daya ikan laut teritorial dan perairan kepulauan (persen)", "sat": "Persen", "target": "82", "dd": false}, {"kode": "IKSK.10", "name": "Persentase pelaksanaan pengelolaan sumber daya ikan di ZEEI dan Laut Lepas (persen)", "sat": "Persen", "target": "84", "dd": false}, {"kode": "IKSK.11", "name": "Persentase WPPNRI perairan darat yang status pengelolaannya meningkat (persen)", "sat": "Persen", "target": "100", "dd": false}, {"kode": "IKSK.12", "name": "Persentase profil pengelolaan perikanan WPPNRI perairan darat yang tersusun (persen)", "sat": "Persen", "target": "100", "dd": false}, {"kode": "IKSK.13", "name": "Nilai Penilaian Mandiri SAKIP Direktorat Pengelolaan Sumber Daya Ikan (nilai)", "sat": "Nilai", "target": "88,2", "dd": false}, {"kode": "IKSK.14", "name": "Indeks profesionalitas ASN Direktorat Pengelolaan Sumber Daya Ikan (indeks)", "sat": "Indeks", "target": "84,5", "dd": false}, {"kode": "IKSK.15", "name": "Persentase Rekomendasi Hasil Pengawasan yang dimanfaatkan untuk Perbaikan Kinerja lingkup Direktorat Pengelolaan Sumber Daya Ikan (persen)", "sat": "Persen", "target": "86", "dd": true}, {"kode": "IKSK.16", "name": "Nilai Survei Kepuasan Masyarakat lingkup Direktorat Pengelolaan Sumber Daya Ikan (indeks)", "sat": "Indeks", "target": "88,8", "dd": true}, {"kode": "IKSK.17", "name": "Persentase Penyerapan Anggaran Direktorat Pengelolaan Sumber Daya Ikan (persen)", "sat": "Persen", "target": "98,6", "dd": false}], "KAPI": [{"kode": "IKSK.01.01", "name": "Persentase Pemenuhan Dokumen Awak Kapal Perikanan (persen)", "sat": "Persen", "target": "15", "dd": false}, {"kode": "IKSK.01.02", "name": "Petugas Pemeriksaan Kelaikan Kapal Perikanan yang Tersertifikasi (orang)", "sat": "Orang", "target": "40", "dd": false}, {"kode": "IKSK.01.03", "name": "Rekomendasi Tata Kelola Alat Penangkapan Ikan dan Alat Bantu Penangkapan Ikan yang Diterbitkan (dokumen)", "sat": "Dokumen", "target": "3", "dd": false}, {"kode": "IKSK.01.04", "name": "Persentase Permohonan Persetujuan Pengadaan Kapal Perikanan (persen)", "sat": "Persen", "target": "100", "dd": true}, {"kode": "IKSK.01.05", "name": "Persentase Mesin Kapal Bantuan yang Dimanfaatkan Oleh Masyarakat (persen)", "sat": "Persen", "target": "93", "dd": false}, {"kode": "IKSK.01.06", "name": "Petugas Ahli Ukur Kapal Perikanan yang Tersertifikasi (orang)", "sat": "Orang", "target": "30", "dd": false}, {"kode": "IKSK.01.07", "name": "Alat Penangkapan Ikan dan Alat Bantu Penangkapan Ikan yang Memenuhi Ketentuan (unit)", "sat": "Unit", "target": "20000", "dd": false}, {"kode": "IKSK.01.08", "name": "Standar Permesinan Kapal Perikanan yang Diterbitkan (dokumen)", "sat": "Dokumen", "target": "1", "dd": false}, {"kode": "IKSK.01.09", "name": "Persentase Awak Kapal Perikanan yang Terlindungi (persen)", "sat": "Persen", "target": "11", "dd": false}, {"kode": "IKSK.01.10", "name": "Kapal Perikanan Izin Pusat yang Memenuhi Ketentuan (kapal)", "sat": "Kapal", "target": "1400", "dd": true}, {"kode": "IKSK.01.11", "name": "Kapal Perikanan Kewenangan Pusat yang Terdaftar (unit)", "sat": "Unit", "target": "1700", "dd": true}, {"kode": "IKSK.02.1", "name": "Penilaian Mandiri SAKIP Direktorat Kapal Perikanan dan Alat Penangkapan Ikan (nilai)", "sat": "Nilai", "target": "88,2", "dd": false}, {"kode": "IKSK.02.2", "name": "Indeks Profesionalitas ASN Direktorat Kapal Perikanan dan Alat Penangkapan Ikan (indeks)", "sat": "Indeks", "target": "84,5", "dd": false}, {"kode": "IKSK.02.3", "name": "Persentase Rekomendasi Hasil Pengawasan yang Dimanfaatkan Untuk Perbaikan Kinerja Lingkup Direktorat Kapal Perikanan dan Alat Penangkapan Ikan (persen)", "sat": "Persen", "target": "86", "dd": true}, {"kode": "IKSK.02.4", "name": "Tingkat Efektivitas Pelaksanaan Kegiatan Prioritas /Strategis Direktorat Kapal Perikanan dan Alat Penangkapan Ikan (persen)", "sat": "Persen", "target": "82", "dd": false}, {"kode": "IKSK.02.5", "name": "Nilai Survei Kepuasan Masyarakat lingkup Direktorat Kapal Perikanan dan Alat Penangkapan Ikan (indeks)", "sat": "Indeks", "target": "88,8", "dd": true}, {"kode": "IKSK.02.6", "name": "Persentase Penyerapan Anggaran Direktorat Kapal Perikanan dan Alat Penangkapan Ikan (persen)", "sat": "Persen", "target": "98,6", "dd": false}], "KP": [{"kode": "IKSK.01", "name": "Persentase Pelabuhan Perikanan yang dikembangkan dan ditingkatkan fasilitasnya", "sat": "Persen", "target": "7,1", "dd": false}, {"kode": "IKSK.02", "name": "Persentase Operasional SKPT", "sat": "Persen", "target": "96", "dd": false}, {"kode": "IKSK.03", "name": "Persentase Lokasi Pelabuhan Perikanan yang Telah Dianalisis Terkait Kebutuhan Pembangunan dan/atau Pengembangan Pelabuhan Perikanan", "sat": "Persen", "target": "39", "dd": false}, {"kode": "IKSK.04", "name": "Rencana Pembangunan dan Pengembangan Pelabuhan Perikanan Berwawasan Lingkungan", "sat": "Dokumen", "target": "4", "dd": false}, {"kode": "IKSK.05", "name": "Persentase Pelabuhan Perikanan Dengan Tingkat Operasional Optimum", "sat": "Persen", "target": "30", "dd": false}, {"kode": "IKSK.06", "name": "Tingkat Pelayanan di Pelabuhan Perikanan", "sat": "Persen", "target": "50", "dd": false}, {"kode": "IKSK.07", "name": "Persentase Pelabuhan Perikanan Dengan Tingkat Kinerja Baik", "sat": "Persen", "target": "17", "dd": false}, {"kode": "IKSK.08", "name": "Persentase Pelabuhan Perikanan Yang Terintegrasi Dengan Pusat Informasi Pelabuhan Perikanan (PIPP)", "sat": "Persen", "target": "43", "dd": false}, {"kode": "IKSK.09", "name": "Tingkat Kinerja Kesyahbandaran di Pelabuhan Perikanan", "sat": "Persen", "target": "80", "dd": false}, {"kode": "IKSK.10", "name": "Tingkat Pelayanan Kapal Perikanan yang Dilayani Melalui Mekanisme Port State Measures Agreement (PSMA)", "sat": "Persen", "target": "79", "dd": false}, {"kode": "IKSK.11", "name": "Tingkat Kinerja Penerapan Pelaksanaan Sertifikasi Hasil Tangkapan Ikan (SHTI)", "sat": "Persen", "target": "80", "dd": false}, {"kode": "IKSK.12", "name": "Tingkat Penerapan Penangkapan Ikan Terukur dan PNBP Pasca Produksi di Pelabuhan Pangkalan yang Ditetapkan", "sat": "Persen", "target": "91", "dd": false}, {"kode": "IKSK.13", "name": "Pelabuhan Pangkalan yang Menerapkan PNBP Pascaproduksi", "sat": "Pelabuhan", "target": "110", "dd": false}, {"kode": "IKSK.14", "name": "Persentase Pelaksanaan Pembangunan/ Pengembangan Pelabuhan Perikanan yang Terintegrasi dengan Fish Market Bertaraf Internasional", "sat": "Persen", "target": "100", "dd": false}, {"kode": "IKSK.15", "name": "Persentase Pelaksanaan Pembangunan/ Pengembangan Pelabuhan Perikanan yang Menerapkan Konsep Eco Fishing Port", "sat": "Persen", "target": "100", "dd": false}, {"kode": "IKSK.16", "name": "IP ASN Direktorat Kepelabuhanan Perikanan", "sat": "Indeks", "target": "84,5", "dd": false}, {"kode": "IKSK.17", "name": "Nilai Penilaian Mandiri SAKIP Direktorat Kepelabuhanan Perikanan", "sat": "Nilai", "target": "88,2", "dd": false}, {"kode": "IKSK.18", "name": "Persentase Rekomendasi Hasil Pengawasan yang Dimanfaatkan untuk Perbaikan Kinerja Lingkup Direktorat Kepelabuhanan Perikanan", "sat": "Persen", "target": "86", "dd": false}, {"kode": "IKSK.19", "name": "Persentase Penyerapan Anggaran Direktorat Kepelabuhanan Perikanan", "sat": "Persen", "target": "98,6", "dd": false}], "PPN": [{"kode": "IKSK.1", "name": "Persentase nelayan yang terfasilitasi pengembangan usahanya (persen)", "sat": "Persen", "target": "100", "dd": false}, {"kode": "IKSK.2", "name": "Nelayan yang difasilitasi kepemilikan tanahnya melalui program sertifikasi tanah nelayan (orang)", "sat": "Orang", "target": "2500", "dd": false}, {"kode": "IKSK.3", "name": "Kampung nelayan yang dikembangkan dan difasilitasi penataannya (lokasi)", "sat": "Lokasi", "target": "250", "dd": false}, {"kode": "IKSK.4", "name": "Persentase nelayan yang terlindungi (persen)", "sat": "Persen", "target": "100", "dd": false}, {"kode": "IKSK.02.2", "name": "Persentase Kelompok Usaha Bersama yang meningkat kapasitasnya (persen)", "sat": "Persen", "target": "50", "dd": false}, {"kode": "IKSK.5", "name": "Jumlah kelembagaan ekonomi nelayan yang difasilitasi pengembangan usahanya (lembaga)", "sat": "Lembaga", "target": "10", "dd": false}, {"kode": "IKSK.03.1", "name": "Indeks profesionalitas ASN Direktorat Perlindungan dan Pemberdayaan Nelayan (indeks)", "sat": "Indeks", "target": "84,5", "dd": false}, {"kode": "IKSK.03.2", "name": "Penilaian mandiri SAKIP Direktorat Perlindungan dan Pemberdayaan Nelayan (nilai)", "sat": "Nilai", "target": "88,2", "dd": false}, {"kode": "IKSK.03.3", "name": "Persentase rekomendasi hasil pengawasan yang dimanfaatkan untuk perbaikan kinerja lingkup Direktorat Perlindungan dan Pemberdayaan Nelayan (persen)", "sat": "Persen", "target": "86", "dd": false}, {"kode": "IKSK.03.4", "name": "Persentase penyerapan anggaran Direktorat Perlindungan dan Pemberdayaan Nelayan (persen)", "sat": "Persen", "target": "98,6", "dd": false}], "UPI": [{"kode": "IKSK.01", "name": "Alokasi perizinan berusaha subsektor penangkapan ikan dan perizinan berusaha subsektor pengangkutan ikan", "sat": "Alokasi Kapal", "target": "13000", "dd": false}, {"kode": "IKSK.02", "name": "Dokumen perizinan berusaha subsektor penangkapan ikan dan perizinan berusaha subsektor pengangkutan ikan yang diterbitkan", "sat": "Dokumen", "target": "10000", "dd": false}, {"kode": "IKSK.03", "name": "Persentase Rekomendasi hasil analisis perizinan berusaha subsektor penangkapan ikan dan pengangkutan ikan yang ditindaklanjuti", "sat": "Persen", "target": "92", "dd": false}, {"kode": "IKSK.04", "name": "Tingkat kepatuhan pelaku usaha subsektor penangkapan ikan dan pengangkutan ikan", "sat": "Nilai", "target": "3,3", "dd": false}, {"kode": "IKSK.05", "name": "Persentase Provinsi yang difasilitasi pelaksanaan perizinan berusaha subsektor penangkapan ikan dan pengangkutan ikan kewenangan Gubernur", "sat": "Persen", "target": "92", "dd": false}, {"kode": "IKSK.06", "name": "Persentase ketersediaan sistem layanan usaha penangkapan", "sat": "Persen", "target": "97", "dd": false}, {"kode": "IKSK.07", "name": "Persentase tindak lanjut layanan konsultasi usaha penangkapan ikan", "sat": "Persen", "target": "100", "dd": false}, {"kode": "IKSK.08", "name": "Indeks Profesionalitas ASN Direktorat Usaha Penangkapan Ikan", "sat": "Indeks", "target": "84,5", "dd": false}, {"kode": "IKSK.09", "name": "Penilaian mandiri SAKIP Direktorat Usaha Penangkapan Ikan", "sat": "Nilai", "target": "88,2", "dd": false}, {"kode": "IKSK.10", "name": "Persentase Rekomendasi hasil pengawasan yang dimanfaatkan untuk perbaikan kinerja lingkup Direktorat Usaha Penangkapan Ikan", "sat": "Persen", "target": "86", "dd": false}, {"kode": "IKSK.11", "name": "Nilai Survey Kepuasan Masyarakat lingkup Direktorat Usaha Penangkapan Ikan", "sat": "Indeks", "target": "88,8", "dd": false}, {"kode": "IKSK.12", "name": "Persentase Penyerapan Anggaran Direktorat Usaha Penangkapan Ikan", "sat": "Persen", "target": "98,6", "dd": false}], "SET": [{"kode": "IKSK.01", "name": "Nilai Kinerja Perencanaan Anggaran Ditjen Perikanan Tangkap (nilai)", "sat": "Nilai", "target": "81,75", "dd": false}, {"kode": "IKSK.02", "name": "Indeks Profesionalitas ASN Ditjen Perikanan Tangkap (indeks)", "sat": "Indeks", "target": "84,5", "dd": false}, {"kode": "IKSK.03", "name": "Penilaian Mandiri SAKIP Ditjen Perikanan Tangkap (nilai)", "sat": "Nilai", "target": "88,2", "dd": false}, {"kode": "IKSK.04", "name": "Tingkat Efektivitas Pelaksanaan Program Prioritas/Strategis Ditjen Perikanan Tangkap (persen)", "sat": "Persen", "target": "82", "dd": false}, {"kode": "IKSK.05", "name": "Nilai Maturitas Penyelenggaraan SPIP Ditjen Perikanan Tangkap (nilai)", "sat": "Nilai", "target": "3,6", "dd": false}, {"kode": "IKSK.06", "name": "Persentase Rencana Umum Pengadaan PBJ yang Diumumkan pada SIRUP Ditjen Perikanan Tangkap (persen)", "sat": "Persen", "target": "77", "dd": false}, {"kode": "IKSK.07", "name": "Persentase Pengelolaan BMN Ditjen Perikanan Tangkap (persen)", "sat": "Persen", "target": "82", "dd": false}, {"kode": "IKSK.08", "name": "Tingkat Kepatuhan Pengelolaan Data Ditjen Perikanan Tangkap (persen)", "sat": "Persen", "target": "90", "dd": false}, {"kode": "IKSK.09", "name": "Persentase Pelaksanaan Kerja Sama Bidang Perikanan Tangkap (persen)", "sat": "Persen", "target": "83", "dd": false}, {"kode": "IKSK.10", "name": "Persentase Rekomendasi Hasil Pengawasan yang Dimanfaatkan Untuk Perbaikan Kinerja Ditjen Perikanan Tangkap (persen)", "sat": "Persen", "target": "86", "dd": true}, {"kode": "IKSK.11", "name": "Batas Tertinggi Nilai Temuan Laporan Hasil Pemeriksaan BPK RI atas LK Ditjen Perikanan Tangkap (persen)", "sat": "Persen", "target": "0,5", "dd": false}, {"kode": "IKSK.12", "name": "Nilai Survey Kepuasan Masyarakat Ditjen Perikanan Tangkap (nilai)", "sat": "Nilai", "target": "88,8", "dd": false}, {"kode": "IKSK.13", "name": "Rasio Pemberitaan Positif dan Netral Bidang Perikanan Tangkap (persen)", "sat": "Persen", "target": "100", "dd": false}, {"kode": "IKSK.14", "name": "Persentase Penyelesaian Program Penyusunan Peraturan Menteri dan Keputusan Menteri bidang Perikanan Tangkap (persen)", "sat": "Persen", "target": "100", "dd": false}, {"kode": "IKSK.15", "name": "Persentase penyelesaian masalah hukum lingkup Ditjen Perikanan Tangkap (persen)", "sat": "Persen", "target": "100", "dd": false}, {"kode": "IKSK.16", "name": "Nilai Proposal Inovasi Pelayanan Publik Ditjen Perikanan Tangkap (nilai)", "sat": "Nilai", "target": "78", "dd": false}, {"kode": "IKSK.17", "name": "Nilai Pengawasan Kearsipan Internal Ditjen Perikanan Tangkap (nilai)", "sat": "Nilai", "target": "81", "dd": false}, {"kode": "IKSK.18", "name": "Nilai Indikator Kinerja Pelaksanaan Anggaran Ditjen Perikanan Tangkap (nilai)", "sat": "Nilai", "target": "92,1", "dd": false}, {"kode": "IKSK.19", "name": "Nilai Keterbukaan Informasi Publik Ditjen Perikanan Tangkap (nilai)", "sat": "Nilai", "target": "92", "dd": false}, {"kode": "IKSK.20", "name": "Nilai Pembangunan Integritas Ditjen Perikanan Tangkap (nilai)", "sat": "Nilai", "target": "77", "dd": false}, {"kode": "IKSK.21", "name": "Persentase Penyelesaian Proses Bisnis Level 2 dan 3 serta SOP Ditjen Perikanan Tangkap (persen)", "sat": "Persen", "target": "66", "dd": false}]};
+type Runtime = { profiles: Record<string, Profile>; satker: Satker[]; tembusan: string[] };
 
-export const PROFILES: Record<string, Profile> = {
-  UPT: { key: "UPT", hasPer: true, items: UPT_ITEMS.map(([name, sat, per]) => ({ name, sat, per, dd: true })) },
-  ...Object.fromEntries(Object.entries(DIR_ITEMS).map(([k, items]) => [k, { key: k, hasPer: false, items }])),
-};
+/** Ubah Config (bentuk database) ke bentuk runtime. Hanya IKU dan satker yang aktif yang ikut. */
+export function compile(cfg: Config): Runtime {
+  const profiles: Record<string, Profile> = {};
+  for (const p of cfg.profiles) {
+    profiles[p.key] = {
+      key: p.key,
+      hasPer: p.hasPeriode,
+      items: p.items.filter((it) => it.aktif).map((it): Item => ({
+        id: it.id, kode: it.kode ?? undefined, name: it.nama, sat: it.satuan,
+        per: it.periode ?? undefined, target: it.targetAwal ?? undefined, dd: it.wajibLampiran,
+      })),
+    };
+  }
+  const satker = cfg.satker.filter((s) => s.aktif).map((s): Satker => ({
+    id: s.id, n: s.nama, group: s.kelompok, j: s.jenis, k: s.kabKota ?? undefined, p: s.provinsi ?? undefined,
+    full: s.namaLengkap, profile: s.profile, to: s.penerima, self: s.tembusanTanpa ?? undefined,
+  }));
+  return { profiles, satker, tembusan: cfg.tembusan };
+}
 
-// ---------- Daftar Satker ----------
-const UPT_ROWS = `Balai Besar Penangkapan Ikan (BBPI)|BBPI|Semarang|Jawa Tengah
-PPS Belawan|PPS|Medan|Sumatera Utara
-PPS Bungus|PPS|Padang|Sumatera Barat
-PPS Cilacap|PPS|Cilacap|Jawa Tengah
-PPS Nizam Zachman Jakarta|PPS|Jakarta Utara|DKI Jakarta
-PPS Kendari|PPS|Kendari|Sulawesi Tenggara
-PPS Bitung|PPS|Bitung|Sulawesi Utara
-PPN Sibolga|PPN|Sibolga|Sumatera Utara
-PPN Tanjungpandan|PPN|Belitung|Kepulauan Bangka Belitung
-PPN Sungailiat|PPN|Bangka|Kepulauan Bangka Belitung
-PPN Palabuhanratu|PPN|Sukabumi|Jawa Barat
-PPN Karangantu|PPN|Serang|Banten
-PPN Pekalongan|PPN|Pekalongan|Jawa Tengah
-PPN Kejawanan|PPN|Cirebon|Jawa Barat
-PPN Prigi|PPN|Trenggalek|Jawa Timur
-PPN Brondong|PPN|Lamongan|Jawa Timur
-PPN Pemangkat|PPN|Sambas|Kalimantan Barat
-PPN Pengambengan|PPN|Jembrana|Bali
-PPN Kwandang|PPN|Gorontalo Utara|Gorontalo
-PPN Ambon|PPN|Ambon|Maluku
-PPN Ternate|PPN|Ternate|Maluku Utara
-PPN Tual|PPN|Tual|Maluku
-PPP Teluk Batang|PPP|Kayong Utara|Kalimantan Barat`;
-const PFX: Record<string, string> = { PPS: "Pelabuhan Perikanan Samudera ", PPN: "Pelabuhan Perikanan Nusantara ", PPP: "Pelabuhan Perikanan Pantai " };
-const uptFull = (n: string, j: string) => (j === "BBPI" ? "Balai Besar Penangkapan Ikan" : PFX[j] + n.replace(/^PP[SNP] /, ""));
+// Konfigurasi aktif. Dimulai dari data bawaan (server dan browser sama, jadi tidak ada hydration mismatch),
+// lalu diganti oleh applyConfig() setelah konfigurasi dari cache/server berhasil dimuat.
+let RT: Runtime = compile(DEFAULT_CONFIG);
+export const applyConfig = (cfg: Config) => { RT = compile(cfg); };
+export const getSatker = () => RT.satker;
+export const getProfiles = () => RT.profiles;
 
-const DIT_ROWS: [string, string][] = [["PSDI", "Direktorat Pengelolaan Sumber Daya Ikan (PSDI)"], ["KAPI", "Direktorat Kapal Perikanan dan Alat Penangkapan Ikan (KAPI)"], ["KP", "Direktorat Kepelabuhanan Perikanan (KP)"], ["PPN", "Direktorat Perlindungan dan Pemberdayaan Nelayan (PPN)"], ["UPI", "Direktorat Usaha Penangkapan Ikan (UPI)"]];
-const SEKRETARIS = "Sekretaris Ditjen Perikanan Tangkap";
-
-export const SATKER: Satker[] = [
-  ...UPT_ROWS.split("\n").map((l): Satker => { const [n, j, k, p] = l.split("|"); return { n, group: "UPT", j, k, p, full: uptFull(n, j), profile: "UPT", to: "Kepala " + uptFull(n, j) }; }),
-  ...DIT_ROWS.map(([key, n]): Satker => { const full = n.replace(/ \(\w+\)$/, ""); const to = "Direktur " + full.replace("Direktorat ", ""); return { n, group: "DIT", j: key, full, profile: key, to, self: to }; }),
-  { n: "Sekretariat Ditjen Perikanan Tangkap", group: "SET", j: "SET", full: "Sekretariat Ditjen Perikanan Tangkap", profile: "SET", to: SEKRETARIS, self: SEKRETARIS },
-];
-export const satkerOf = (f: Form): Satker | null => (f.satker !== "" ? SATKER[+f.satker] ?? null : null);
-export const profileOf = (f: Form): Profile => PROFILES[satkerOf(f)?.profile ?? "UPT"];
+export const satkerOf = (f: Form): Satker | null => (f.satker !== "" ? RT.satker.find((s) => s.id === f.satker) ?? null : null);
+export const profileOf = (f: Form): Profile => RT.profiles[satkerOf(f)?.profile ?? ""] ?? Object.values(RT.profiles)[0];
 export const itemsOf = (f: Form): Item[] => (satkerOf(f) ? profileOf(f).items : []);
-export const defaultTargets = (profile: string): Record<number, string> => Object.fromEntries(PROFILES[profile].items.map((it, k) => [k + 1, it.target ?? ""]).filter(([, v]) => v));
+/** Target awal (isian bawaan) per id IKU untuk sebuah profil. */
+export const defaultTargets = (profile: string): Record<string, string> =>
+  Object.fromEntries((RT.profiles[profile]?.items ?? []).filter((it) => it.target).map((it) => [it.id, it.target as string]));
 
-const TEMBUSAN = [SEKRETARIS, "Direktur Kepelabuhanan Perikanan", "Direktur Pengelolaan Sumber Daya Ikan", "Direktur Kapal Perikanan dan Alat Penangkapan Ikan", "Direktur Usaha Penangkapan Ikan", "Direktur Perlindungan dan Pemberdayaan Nelayan"];
 /** Tembusan: daftar standar, tanpa penerima surat itu sendiri (untuk Direktorat/Sekretariat). */
-export const tembusanOf = (s: Satker) => TEMBUSAN.filter((x) => x !== s.self);
+export const tembusanOf = (s: Satker) => RT.tembusan.filter((x) => x !== s.self);
+
+// ---------- Migrasi draf lama (kunci berupa nomor urut) ----------
+// Draf lama menyimpan satker sebagai indeks daftar bawaan dan Target/Capaian/lampiran menurut nomor urut IKU.
+export const legacySatkerId = (idx: string): string => DEFAULT_CONFIG.satker[+idx]?.id ?? "";
+export const legacyItemIds = (satkerId: string): string[] => {
+  const s = DEFAULT_CONFIG.satker.find((x) => x.id === satkerId);
+  return DEFAULT_CONFIG.profiles.find((p) => p.key === s?.profile)?.items.map((i) => i.id) ?? [];
+};
 
 const BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 export const fmtDate = (v: string) => { if (!v) return ""; const [y, m, d] = v.split("-"); return `${+d} ${BULAN[+m - 1]} ${y}`; };
@@ -82,8 +71,8 @@ export function pn(s?: string): number | null {
   const n = Number(s); return isNaN(n) ? null : n;
 }
 export const fmt = (n: number) => n.toLocaleString("id-ID", { maximumFractionDigits: 2 });
-export function pctNum(f: Form, i: number): number | null { const t = pn(f.t[i]), c = pn(f.c[i]); return t && c !== null ? Math.round((c / t) * 100) : null; }
-export const pct = (f: Form, i: number) => { const p = pctNum(f, i); return p === null ? "-" : p + "%"; };
+export function pctNum(f: Form, it: Item): number | null { const t = pn(f.t[it.id]), c = pn(f.c[it.id]); return t && c !== null ? Math.round((c / t) * 100) : null; }
+export const pct = (f: Form, it: Item) => { const p = pctNum(f, it); return p === null ? "-" : p + "%"; };
 
 /** Mode development: Target & lampiran TIDAK wajib (memudahkan testing). Di production wajib.
  *  Paksa lewat env: NEXT_PUBLIC_SKIP_VALIDATION=true|false */
