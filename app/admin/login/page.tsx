@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { UserRound, Lock } from "lucide-react";
+import AppShell from "@/components/AppShell";
 import { supabase } from "@/lib/supabase";
 
 // Supabase Auth mewajibkan format email. Agar admin cukup mengetik username,
@@ -59,18 +61,18 @@ export default function AdminLogin() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-4 p-6">
-      <h1 className="text-xl font-semibold">Masuk Admin</h1>
-      <form onSubmit={submit} className="flex flex-col gap-3">
-        <input type="text" required autoComplete="username" autoCapitalize="none" placeholder="Username" value={email}
-          onChange={(e) => setEmail(e.target.value)} className="rounded border px-3 py-2 dark:bg-transparent" />
-        <input type="password" required autoComplete="current-password" placeholder="Kata sandi" value={password}
-          onChange={(e) => setPassword(e.target.value)} className="rounded border px-3 py-2 dark:bg-transparent" />
-        {err && <p role="alert" className="text-sm text-red-600">{err}</p>}
-        <button disabled={busy} className="rounded bg-blue-600 px-3 py-2 text-white disabled:opacity-60">
-          {busy ? "Memeriksa..." : "Masuk"}
-        </button>
-      </form>
-    </main>
+    <AppShell title="Masuk Admin" hero="admin">
+      <main className="relative z-[1] mx-auto max-w-md px-3 pb-24 pt-6">
+        <form onSubmit={submit} className="flex flex-col gap-4 rounded-2xl border border-line bg-card p-6 shadow-card">
+          <h2 className="text-xl font-bold">Masuk Admin</h2>
+          <div className="relative"><UserRound size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-pri" />
+            <input type="text" required autoComplete="username" autoCapitalize="none" placeholder="Username" value={email} onChange={(e) => setEmail(e.target.value)} className="fld pl-10" /></div>
+          <div className="relative"><Lock size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-pri" />
+            <input type="password" required autoComplete="current-password" placeholder="Kata sandi" value={password} onChange={(e) => setPassword(e.target.value)} className="fld pl-10" /></div>
+          {err && <p role="alert" className="text-sm text-bad">{err}</p>}
+          <button disabled={busy} className="btn-pri">{busy ? "Memeriksa..." : "Masuk"}</button>
+        </form>
+      </main>
+    </AppShell>
   );
 }

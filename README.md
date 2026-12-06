@@ -12,3 +12,10 @@ Bila template diubah, sesuaikan `lib/nota.ts` (posisi/ukuran) atau gunakan mode 
 - **UPT** (23 satker): 18 IKU, kolom Periode, semua lampiran wajib.
 - **Direktorat (PSDI, KAPI, KP, PPN, UPI) & Sekretariat**: daftar IKU dari `IKU_direktorat_2026.xlsx` (kode, satuan, target awal). Tanpa kolom Periode. Lampiran wajib hanya untuk IKU bertanda `dd: true` (yang punya baris "Data Dukung" di Excel); IKU lain boleh diunggah opsional.
 Mengubah target/daftar IKU: edit `DIR_ITEMS` di `lib/data.ts`. Template Word memakai `<<Nama_UPT>>` atau `<<Nama_Satker>>` untuk nama satker.
+
+## Tema & gambar
+Tema (terang/gelap) ada di `app/globals.css` (variabel warna) dan kerangka halaman di `components/AppShell.tsx` (dipakai halaman pengguna, admin, dan login).
+Gambar bawaan berupa SVG pengganti di `public/theme/` — **timpa dengan gambar Anda memakai nama berkas yang sama**:
+- `logo.svg` (logo di header; ganti dengan logo resmi, mis. `logo.png` lalu ubah `src` di AppShell)
+- `header-art.svg` (latar header), `hero-art.svg` (banner), `wave-bg.svg` (gelombang di dasar halaman)
+Bila formatnya berbeda (png/jpg/webp), ubah tiga URL di bagian atas `app/globals.css` (`--img-header`, `--img-hero`, `--img-wave`). Mode gelap otomatis meredupkan gambar.

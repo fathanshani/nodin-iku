@@ -1,8 +1,21 @@
 @tailwind base;@tailwind components;@tailwind utilities;
-:root{--bg:#f3f6f9;--card:#fff;--ink:#12263a;--mute:#5b6b7b;--line:#d6dee6;--pri:#0b4f6c;--priink:#fff;--acc:#e0912f;--ok:#1a7f5a;--bad:#b3261e;--soft:#e8f1f5;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a24;--card:#152633;--ink:#e6eef5;--mute:#94a6b6;--line:#2a3f50;--pri:#4fb3d9;--priink:#07202c;--acc:#f0a84a;--ok:#4cc79a;--bad:#ff8a80;--soft:#1c3345;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1a24;--card:#152633;--ink:#e6eef5;--mute:#94a6b6;--line:#2a3f50;--pri:#4fb3d9;--priink:#07202c;--acc:#f0a84a;--ok:#4cc79a;--bad:#ff8a80;--soft:#1c3345;color-scheme:dark}
-body{background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
-.fld{@apply w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-base text-ink outline-none focus:ring-2 focus:ring-pri}
+/* ===== Tema =====
+   Gambar dapat diganti: timpa berkas di public/theme/ (nama sama), atau ubah URL di bawah (mis. .png/.jpg). */
+:root{--img-header:url(/theme/header-art.svg);--img-hero:url(/theme/hero-art.svg);--img-wave:url(/theme/wave-bg.svg);--art-dim:1;
+--bg:233 241 251;--card:255 255 255;--ink:15 36 71;--mute:90 110 140;--line:211 224 240;--pri:21 84 192;--priink:255 255 255;--acc:247 181 0;--ok:18 128 92;--bad:198 40 40;--soft:228 238 251;--nav:10 42 102;--head:11 42 91;--headink:255 255 255;--field:243 248 253;--shadow:rgba(16,64,150,.16);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:6 18 38;--card:13 33 69;--ink:231 238 251;--mute:143 165 201;--line:31 58 107;--pri:75 141 255;--priink:4 18 43;--acc:255 201 51;--ok:76 214 160;--bad:255 138 128;--soft:20 48 97;--nav:4 21 58;--head:10 35 82;--field:10 27 58;--shadow:rgba(0,0,0,.45);--art-dim:.62;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:6 18 38;--card:13 33 69;--ink:231 238 251;--mute:143 165 201;--line:31 58 107;--pri:75 141 255;--priink:4 18 43;--acc:255 201 51;--ok:76 214 160;--bad:255 138 128;--soft:20 48 97;--nav:4 21 58;--head:10 35 82;--field:10 27 58;--shadow:rgba(0,0,0,.45);--art-dim:.62;color-scheme:dark}
+body{background:rgb(var(--bg));color:rgb(var(--ink));-webkit-tap-highlight-color:transparent}
+.app-bg{position:relative;min-height:100vh;isolation:isolate}
+.app-bg::after{content:"";position:fixed;left:0;right:0;bottom:0;height:260px;z-index:-1;pointer-events:none;background:var(--img-wave) center bottom/cover no-repeat;filter:brightness(var(--art-dim))}
+.art{background-repeat:no-repeat;background-size:cover;filter:brightness(var(--art-dim))}
+@layer components{
+.fld{@apply w-full rounded-xl border border-line bg-field px-3 py-2.5 text-base text-ink outline-none focus:ring-2 focus:ring-pri}
 .fld.err{@apply border-bad ring-1 ring-bad}
+.fld-pill{@apply w-full rounded-full border border-transparent bg-soft px-3 py-2 text-center text-base font-semibold text-ink outline-none placeholder:font-semibold placeholder:text-pri/70 focus:border-pri focus:ring-2 focus:ring-pri/40}
+.fld-pill.err{@apply border-bad ring-1 ring-bad}
 .lbl{@apply mb-1 block text-xs font-semibold text-mute lg:sr-only}
+.lbl-v{@apply mb-1 block text-sm font-semibold text-ink}
+.btn-pri{@apply inline-flex items-center justify-center gap-2 rounded-full bg-pri px-5 py-2.5 font-bold text-priink shadow-card transition active:scale-95 disabled:opacity-50}
+.btn-out{@apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-pri bg-card/80 px-4 py-2 font-bold text-pri transition active:scale-95 disabled:opacity-50}
+}
