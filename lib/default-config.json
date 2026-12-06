@@ -1,0 +1,1580 @@
+{
+ "profiles": [
+  {
+   "key": "UPT",
+   "nama": "UPT",
+   "hasPeriode": true,
+   "items": [
+    {
+     "id": "upt-01",
+     "kode": null,
+     "nama": "Penerimaan PNBP Non SDA",
+     "satuan": "Juta Rupiah",
+     "periode": "Triwulanan",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "upt-02",
+     "kode": null,
+     "nama": "Volume produksi perikanan tangkap",
+     "satuan": "Ton",
+     "periode": "Triwulanan",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "upt-03",
+     "kode": null,
+     "nama": "Persentase permohonan pengusahaan yang dianalisa dan/atau dievaluasi",
+     "satuan": "Persen",
+     "periode": "Tahunan",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "upt-04",
+     "kode": null,
+     "nama": "Tingkat Kinerja Pelabuhan",
+     "satuan": "Nilai",
+     "periode": "Triwulanan",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "upt-05",
+     "kode": null,
+     "nama": "Tingkat Pelayanan Kesyahbandaran",
+     "satuan": "Persen",
+     "periode": "Tahunan",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "upt-06",
+     "kode": null,
+     "nama": "Persentase Pengendalian Pengembangan Fasilitas",
+     "satuan": "Persen",
+     "periode": "Tahunan",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "upt-07",
+     "kode": null,
+     "nama": "Nilai Pengendalian Lingkungan",
+     "satuan": "Nilai",
+     "periode": "Triwulanan",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "upt-08",
+     "kode": null,
+     "nama": "Kapal Perikanan izin daerah yang memenuhi ketentuan",
+     "satuan": "Kapal",
+     "periode": "Triwulanan",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "upt-09",
+     "kode": null,
+     "nama": "Tingkat Pemenuhan Persyaratan Bekerja Awak Kapal Perikanan (Nilai)",
+     "satuan": "Nilai",
+     "periode": "Semesteran",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "upt-10",
+     "kode": null,
+     "nama": "Nilai Pembangunan Zona integritas menuju Wilayah Bebas dari Korupsi (WBK)",
+     "satuan": "Nilai",
+     "periode": "Tahunan",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "upt-11",
+     "kode": null,
+     "nama": "Persentase Rekomendasi Hasil Pengawasan yang Dimanfaatkan untuk Perbaikan Kinerja",
+     "satuan": "Persen",
+     "periode": "Triwulanan",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "upt-12",
+     "kode": null,
+     "nama": "Nilai PM SAKIP",
+     "satuan": "Nilai",
+     "periode": "Tahunan",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "upt-13",
+     "kode": null,
+     "nama": "Indeks Profesionalitas ASN",
+     "satuan": "Indeks",
+     "periode": "Semesteran",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "upt-14",
+     "kode": null,
+     "nama": "Persentase Rencana Umum Pengadaan PBJ yang Diumumkan pada SIRUP",
+     "satuan": "Persen",
+     "periode": "Triwulanan",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "upt-15",
+     "kode": null,
+     "nama": "Persentase Pengelolaan BMN",
+     "satuan": "Persen",
+     "periode": "Tahunan",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "upt-16",
+     "kode": null,
+     "nama": "Nilai IKPA",
+     "satuan": "Nilai",
+     "periode": "Semesteran",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "upt-17",
+     "kode": null,
+     "nama": "Nilai Kinerja Perencanaan Anggaran",
+     "satuan": "Nilai",
+     "periode": "Tahunan",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "upt-18",
+     "kode": null,
+     "nama": "Nilai Survei Kepuasan Masyarakat lingkup",
+     "satuan": "Indeks",
+     "periode": "Triwulanan",
+     "targetAwal": null,
+     "wajibLampiran": true,
+     "aktif": true
+    }
+   ]
+  },
+  {
+   "key": "PSDI",
+   "nama": "PSDI",
+   "hasPeriode": false,
+   "items": [
+    {
+     "id": "psdi-01",
+     "kode": "IKSK.01",
+     "nama": "Persentase WPPNRI yang telah dilaksanakan perhitungan alokasi kuotanya (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "100",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "psdi-02",
+     "kode": "IKSK.02",
+     "nama": "Persentase kapal penangkap ikan yang menyampaikan logbook penangkapan ikan (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "75",
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "psdi-03",
+     "kode": "IKSK.03",
+     "nama": "Tingkat kualitas laporan pemantauan di atas kapal penangkap ikan dan kapal pengangkut ikan (nilai)",
+     "satuan": "Nilai",
+     "periode": null,
+     "targetAwal": "86,5",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "psdi-04",
+     "kode": "IKSK.04",
+     "nama": "Persentase hari layar pemantauan di atas kapal penangkap ikan dan kapal pengangkut ikan (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "100",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "psdi-05",
+     "kode": "IKSK.05",
+     "nama": "Persentase kapal penangkap ikan dan kapal pengangkut ikan yang terdaftar di RFMO'S yang dilakukan pemantauan (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "100",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "psdi-06",
+     "kode": "IKSK.06",
+     "nama": "Persentase posisi/rekomendasi/prakarsa Indonesia di bidang pengelolaan sumber daya ikan beruaya jauh yang diterima di forum regional (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "100",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "psdi-07",
+     "kode": "IKSK.07",
+     "nama": "Persentase pelaksanaan pengelolaan sumber daya ikan di laut teritorial dan perairan kepulauan (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "81",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "psdi-08",
+     "kode": "IKSK.08",
+     "nama": "Persentase harvest strategy di laut teritorial dan perairan kepulauan yang disusun (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "77",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "psdi-09",
+     "kode": "IKSK.09",
+     "nama": "Persentase pelaksanaan kerjasama bilateral, multilateral, dan regional pengelolaan sumber daya ikan laut teritorial dan perairan kepulauan (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "82",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "psdi-10",
+     "kode": "IKSK.10",
+     "nama": "Persentase pelaksanaan pengelolaan sumber daya ikan di ZEEI dan Laut Lepas (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "84",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "psdi-11",
+     "kode": "IKSK.11",
+     "nama": "Persentase WPPNRI perairan darat yang status pengelolaannya meningkat (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "100",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "psdi-12",
+     "kode": "IKSK.12",
+     "nama": "Persentase profil pengelolaan perikanan WPPNRI perairan darat yang tersusun (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "100",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "psdi-13",
+     "kode": "IKSK.13",
+     "nama": "Nilai Penilaian Mandiri SAKIP Direktorat Pengelolaan Sumber Daya Ikan (nilai)",
+     "satuan": "Nilai",
+     "periode": null,
+     "targetAwal": "88,2",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "psdi-14",
+     "kode": "IKSK.14",
+     "nama": "Indeks profesionalitas ASN Direktorat Pengelolaan Sumber Daya Ikan (indeks)",
+     "satuan": "Indeks",
+     "periode": null,
+     "targetAwal": "84,5",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "psdi-15",
+     "kode": "IKSK.15",
+     "nama": "Persentase Rekomendasi Hasil Pengawasan yang dimanfaatkan untuk Perbaikan Kinerja lingkup Direktorat Pengelolaan Sumber Daya Ikan (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "86",
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "psdi-16",
+     "kode": "IKSK.16",
+     "nama": "Nilai Survei Kepuasan Masyarakat lingkup Direktorat Pengelolaan Sumber Daya Ikan (indeks)",
+     "satuan": "Indeks",
+     "periode": null,
+     "targetAwal": "88,8",
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "psdi-17",
+     "kode": "IKSK.17",
+     "nama": "Persentase Penyerapan Anggaran Direktorat Pengelolaan Sumber Daya Ikan (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "98,6",
+     "wajibLampiran": false,
+     "aktif": true
+    }
+   ]
+  },
+  {
+   "key": "KAPI",
+   "nama": "KAPI",
+   "hasPeriode": false,
+   "items": [
+    {
+     "id": "kapi-01",
+     "kode": "IKSK.01.01",
+     "nama": "Persentase Pemenuhan Dokumen Awak Kapal Perikanan (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "15",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kapi-02",
+     "kode": "IKSK.01.02",
+     "nama": "Petugas Pemeriksaan Kelaikan Kapal Perikanan yang Tersertifikasi (orang)",
+     "satuan": "Orang",
+     "periode": null,
+     "targetAwal": "40",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kapi-03",
+     "kode": "IKSK.01.03",
+     "nama": "Rekomendasi Tata Kelola Alat Penangkapan Ikan dan Alat Bantu Penangkapan Ikan yang Diterbitkan (dokumen)",
+     "satuan": "Dokumen",
+     "periode": null,
+     "targetAwal": "3",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kapi-04",
+     "kode": "IKSK.01.04",
+     "nama": "Persentase Permohonan Persetujuan Pengadaan Kapal Perikanan (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "100",
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "kapi-05",
+     "kode": "IKSK.01.05",
+     "nama": "Persentase Mesin Kapal Bantuan yang Dimanfaatkan Oleh Masyarakat (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "93",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kapi-06",
+     "kode": "IKSK.01.06",
+     "nama": "Petugas Ahli Ukur Kapal Perikanan yang Tersertifikasi (orang)",
+     "satuan": "Orang",
+     "periode": null,
+     "targetAwal": "30",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kapi-07",
+     "kode": "IKSK.01.07",
+     "nama": "Alat Penangkapan Ikan dan Alat Bantu Penangkapan Ikan yang Memenuhi Ketentuan (unit)",
+     "satuan": "Unit",
+     "periode": null,
+     "targetAwal": "20000",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kapi-08",
+     "kode": "IKSK.01.08",
+     "nama": "Standar Permesinan Kapal Perikanan yang Diterbitkan (dokumen)",
+     "satuan": "Dokumen",
+     "periode": null,
+     "targetAwal": "1",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kapi-09",
+     "kode": "IKSK.01.09",
+     "nama": "Persentase Awak Kapal Perikanan yang Terlindungi (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "11",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kapi-10",
+     "kode": "IKSK.01.10",
+     "nama": "Kapal Perikanan Izin Pusat yang Memenuhi Ketentuan (kapal)",
+     "satuan": "Kapal",
+     "periode": null,
+     "targetAwal": "1400",
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "kapi-11",
+     "kode": "IKSK.01.11",
+     "nama": "Kapal Perikanan Kewenangan Pusat yang Terdaftar (unit)",
+     "satuan": "Unit",
+     "periode": null,
+     "targetAwal": "1700",
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "kapi-12",
+     "kode": "IKSK.02.1",
+     "nama": "Penilaian Mandiri SAKIP Direktorat Kapal Perikanan dan Alat Penangkapan Ikan (nilai)",
+     "satuan": "Nilai",
+     "periode": null,
+     "targetAwal": "88,2",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kapi-13",
+     "kode": "IKSK.02.2",
+     "nama": "Indeks Profesionalitas ASN Direktorat Kapal Perikanan dan Alat Penangkapan Ikan (indeks)",
+     "satuan": "Indeks",
+     "periode": null,
+     "targetAwal": "84,5",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kapi-14",
+     "kode": "IKSK.02.3",
+     "nama": "Persentase Rekomendasi Hasil Pengawasan yang Dimanfaatkan Untuk Perbaikan Kinerja Lingkup Direktorat Kapal Perikanan dan Alat Penangkapan Ikan (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "86",
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "kapi-15",
+     "kode": "IKSK.02.4",
+     "nama": "Tingkat Efektivitas Pelaksanaan Kegiatan Prioritas /Strategis Direktorat Kapal Perikanan dan Alat Penangkapan Ikan (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "82",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kapi-16",
+     "kode": "IKSK.02.5",
+     "nama": "Nilai Survei Kepuasan Masyarakat lingkup Direktorat Kapal Perikanan dan Alat Penangkapan Ikan (indeks)",
+     "satuan": "Indeks",
+     "periode": null,
+     "targetAwal": "88,8",
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "kapi-17",
+     "kode": "IKSK.02.6",
+     "nama": "Persentase Penyerapan Anggaran Direktorat Kapal Perikanan dan Alat Penangkapan Ikan (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "98,6",
+     "wajibLampiran": false,
+     "aktif": true
+    }
+   ]
+  },
+  {
+   "key": "KP",
+   "nama": "KP",
+   "hasPeriode": false,
+   "items": [
+    {
+     "id": "kp-01",
+     "kode": "IKSK.01",
+     "nama": "Persentase Pelabuhan Perikanan yang dikembangkan dan ditingkatkan fasilitasnya",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "7,1",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-02",
+     "kode": "IKSK.02",
+     "nama": "Persentase Operasional SKPT",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "96",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-03",
+     "kode": "IKSK.03",
+     "nama": "Persentase Lokasi Pelabuhan Perikanan yang Telah Dianalisis Terkait Kebutuhan Pembangunan dan/atau Pengembangan Pelabuhan Perikanan",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "39",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-04",
+     "kode": "IKSK.04",
+     "nama": "Rencana Pembangunan dan Pengembangan Pelabuhan Perikanan Berwawasan Lingkungan",
+     "satuan": "Dokumen",
+     "periode": null,
+     "targetAwal": "4",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-05",
+     "kode": "IKSK.05",
+     "nama": "Persentase Pelabuhan Perikanan Dengan Tingkat Operasional Optimum",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "30",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-06",
+     "kode": "IKSK.06",
+     "nama": "Tingkat Pelayanan di Pelabuhan Perikanan",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "50",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-07",
+     "kode": "IKSK.07",
+     "nama": "Persentase Pelabuhan Perikanan Dengan Tingkat Kinerja Baik",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "17",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-08",
+     "kode": "IKSK.08",
+     "nama": "Persentase Pelabuhan Perikanan Yang Terintegrasi Dengan Pusat Informasi Pelabuhan Perikanan (PIPP)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "43",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-09",
+     "kode": "IKSK.09",
+     "nama": "Tingkat Kinerja Kesyahbandaran di Pelabuhan Perikanan",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "80",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-10",
+     "kode": "IKSK.10",
+     "nama": "Tingkat Pelayanan Kapal Perikanan yang Dilayani Melalui Mekanisme Port State Measures Agreement (PSMA)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "79",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-11",
+     "kode": "IKSK.11",
+     "nama": "Tingkat Kinerja Penerapan Pelaksanaan Sertifikasi Hasil Tangkapan Ikan (SHTI)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "80",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-12",
+     "kode": "IKSK.12",
+     "nama": "Tingkat Penerapan Penangkapan Ikan Terukur dan PNBP Pasca Produksi di Pelabuhan Pangkalan yang Ditetapkan",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "91",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-13",
+     "kode": "IKSK.13",
+     "nama": "Pelabuhan Pangkalan yang Menerapkan PNBP Pascaproduksi",
+     "satuan": "Pelabuhan",
+     "periode": null,
+     "targetAwal": "110",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-14",
+     "kode": "IKSK.14",
+     "nama": "Persentase Pelaksanaan Pembangunan/ Pengembangan Pelabuhan Perikanan yang Terintegrasi dengan Fish Market Bertaraf Internasional",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "100",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-15",
+     "kode": "IKSK.15",
+     "nama": "Persentase Pelaksanaan Pembangunan/ Pengembangan Pelabuhan Perikanan yang Menerapkan Konsep Eco Fishing Port",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "100",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-16",
+     "kode": "IKSK.16",
+     "nama": "IP ASN Direktorat Kepelabuhanan Perikanan",
+     "satuan": "Indeks",
+     "periode": null,
+     "targetAwal": "84,5",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-17",
+     "kode": "IKSK.17",
+     "nama": "Nilai Penilaian Mandiri SAKIP Direktorat Kepelabuhanan Perikanan",
+     "satuan": "Nilai",
+     "periode": null,
+     "targetAwal": "88,2",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-18",
+     "kode": "IKSK.18",
+     "nama": "Persentase Rekomendasi Hasil Pengawasan yang Dimanfaatkan untuk Perbaikan Kinerja Lingkup Direktorat Kepelabuhanan Perikanan",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "86",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "kp-19",
+     "kode": "IKSK.19",
+     "nama": "Persentase Penyerapan Anggaran Direktorat Kepelabuhanan Perikanan",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "98,6",
+     "wajibLampiran": false,
+     "aktif": true
+    }
+   ]
+  },
+  {
+   "key": "PPN",
+   "nama": "PPN",
+   "hasPeriode": false,
+   "items": [
+    {
+     "id": "ppn-01",
+     "kode": "IKSK.1",
+     "nama": "Persentase nelayan yang terfasilitasi pengembangan usahanya (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "100",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "ppn-02",
+     "kode": "IKSK.2",
+     "nama": "Nelayan yang difasilitasi kepemilikan tanahnya melalui program sertifikasi tanah nelayan (orang)",
+     "satuan": "Orang",
+     "periode": null,
+     "targetAwal": "2500",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "ppn-03",
+     "kode": "IKSK.3",
+     "nama": "Kampung nelayan yang dikembangkan dan difasilitasi penataannya (lokasi)",
+     "satuan": "Lokasi",
+     "periode": null,
+     "targetAwal": "250",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "ppn-04",
+     "kode": "IKSK.4",
+     "nama": "Persentase nelayan yang terlindungi (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "100",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "ppn-05",
+     "kode": "IKSK.02.2",
+     "nama": "Persentase Kelompok Usaha Bersama yang meningkat kapasitasnya (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "50",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "ppn-06",
+     "kode": "IKSK.5",
+     "nama": "Jumlah kelembagaan ekonomi nelayan yang difasilitasi pengembangan usahanya (lembaga)",
+     "satuan": "Lembaga",
+     "periode": null,
+     "targetAwal": "10",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "ppn-07",
+     "kode": "IKSK.03.1",
+     "nama": "Indeks profesionalitas ASN Direktorat Perlindungan dan Pemberdayaan Nelayan (indeks)",
+     "satuan": "Indeks",
+     "periode": null,
+     "targetAwal": "84,5",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "ppn-08",
+     "kode": "IKSK.03.2",
+     "nama": "Penilaian mandiri SAKIP Direktorat Perlindungan dan Pemberdayaan Nelayan (nilai)",
+     "satuan": "Nilai",
+     "periode": null,
+     "targetAwal": "88,2",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "ppn-09",
+     "kode": "IKSK.03.3",
+     "nama": "Persentase rekomendasi hasil pengawasan yang dimanfaatkan untuk perbaikan kinerja lingkup Direktorat Perlindungan dan Pemberdayaan Nelayan (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "86",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "ppn-10",
+     "kode": "IKSK.03.4",
+     "nama": "Persentase penyerapan anggaran Direktorat Perlindungan dan Pemberdayaan Nelayan (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "98,6",
+     "wajibLampiran": false,
+     "aktif": true
+    }
+   ]
+  },
+  {
+   "key": "UPI",
+   "nama": "UPI",
+   "hasPeriode": false,
+   "items": [
+    {
+     "id": "upi-01",
+     "kode": "IKSK.01",
+     "nama": "Alokasi perizinan berusaha subsektor penangkapan ikan dan perizinan berusaha subsektor pengangkutan ikan",
+     "satuan": "Alokasi Kapal",
+     "periode": null,
+     "targetAwal": "13000",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "upi-02",
+     "kode": "IKSK.02",
+     "nama": "Dokumen perizinan berusaha subsektor penangkapan ikan dan perizinan berusaha subsektor pengangkutan ikan yang diterbitkan",
+     "satuan": "Dokumen",
+     "periode": null,
+     "targetAwal": "10000",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "upi-03",
+     "kode": "IKSK.03",
+     "nama": "Persentase Rekomendasi hasil analisis perizinan berusaha subsektor penangkapan ikan dan pengangkutan ikan yang ditindaklanjuti",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "92",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "upi-04",
+     "kode": "IKSK.04",
+     "nama": "Tingkat kepatuhan pelaku usaha subsektor penangkapan ikan dan pengangkutan ikan",
+     "satuan": "Nilai",
+     "periode": null,
+     "targetAwal": "3,3",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "upi-05",
+     "kode": "IKSK.05",
+     "nama": "Persentase Provinsi yang difasilitasi pelaksanaan perizinan berusaha subsektor penangkapan ikan dan pengangkutan ikan kewenangan Gubernur",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "92",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "upi-06",
+     "kode": "IKSK.06",
+     "nama": "Persentase ketersediaan sistem layanan usaha penangkapan",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "97",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "upi-07",
+     "kode": "IKSK.07",
+     "nama": "Persentase tindak lanjut layanan konsultasi usaha penangkapan ikan",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "100",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "upi-08",
+     "kode": "IKSK.08",
+     "nama": "Indeks Profesionalitas ASN Direktorat Usaha Penangkapan Ikan",
+     "satuan": "Indeks",
+     "periode": null,
+     "targetAwal": "84,5",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "upi-09",
+     "kode": "IKSK.09",
+     "nama": "Penilaian mandiri SAKIP Direktorat Usaha Penangkapan Ikan",
+     "satuan": "Nilai",
+     "periode": null,
+     "targetAwal": "88,2",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "upi-10",
+     "kode": "IKSK.10",
+     "nama": "Persentase Rekomendasi hasil pengawasan yang dimanfaatkan untuk perbaikan kinerja lingkup Direktorat Usaha Penangkapan Ikan",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "86",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "upi-11",
+     "kode": "IKSK.11",
+     "nama": "Nilai Survey Kepuasan Masyarakat lingkup Direktorat Usaha Penangkapan Ikan",
+     "satuan": "Indeks",
+     "periode": null,
+     "targetAwal": "88,8",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "upi-12",
+     "kode": "IKSK.12",
+     "nama": "Persentase Penyerapan Anggaran Direktorat Usaha Penangkapan Ikan",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "98,6",
+     "wajibLampiran": false,
+     "aktif": true
+    }
+   ]
+  },
+  {
+   "key": "SET",
+   "nama": "SET",
+   "hasPeriode": false,
+   "items": [
+    {
+     "id": "set-01",
+     "kode": "IKSK.01",
+     "nama": "Nilai Kinerja Perencanaan Anggaran Ditjen Perikanan Tangkap (nilai)",
+     "satuan": "Nilai",
+     "periode": null,
+     "targetAwal": "81,75",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-02",
+     "kode": "IKSK.02",
+     "nama": "Indeks Profesionalitas ASN Ditjen Perikanan Tangkap (indeks)",
+     "satuan": "Indeks",
+     "periode": null,
+     "targetAwal": "84,5",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-03",
+     "kode": "IKSK.03",
+     "nama": "Penilaian Mandiri SAKIP Ditjen Perikanan Tangkap (nilai)",
+     "satuan": "Nilai",
+     "periode": null,
+     "targetAwal": "88,2",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-04",
+     "kode": "IKSK.04",
+     "nama": "Tingkat Efektivitas Pelaksanaan Program Prioritas/Strategis Ditjen Perikanan Tangkap (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "82",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-05",
+     "kode": "IKSK.05",
+     "nama": "Nilai Maturitas Penyelenggaraan SPIP Ditjen Perikanan Tangkap (nilai)",
+     "satuan": "Nilai",
+     "periode": null,
+     "targetAwal": "3,6",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-06",
+     "kode": "IKSK.06",
+     "nama": "Persentase Rencana Umum Pengadaan PBJ yang Diumumkan pada SIRUP Ditjen Perikanan Tangkap (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "77",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-07",
+     "kode": "IKSK.07",
+     "nama": "Persentase Pengelolaan BMN Ditjen Perikanan Tangkap (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "82",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-08",
+     "kode": "IKSK.08",
+     "nama": "Tingkat Kepatuhan Pengelolaan Data Ditjen Perikanan Tangkap (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "90",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-09",
+     "kode": "IKSK.09",
+     "nama": "Persentase Pelaksanaan Kerja Sama Bidang Perikanan Tangkap (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "83",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-10",
+     "kode": "IKSK.10",
+     "nama": "Persentase Rekomendasi Hasil Pengawasan yang Dimanfaatkan Untuk Perbaikan Kinerja Ditjen Perikanan Tangkap (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "86",
+     "wajibLampiran": true,
+     "aktif": true
+    },
+    {
+     "id": "set-11",
+     "kode": "IKSK.11",
+     "nama": "Batas Tertinggi Nilai Temuan Laporan Hasil Pemeriksaan BPK RI atas LK Ditjen Perikanan Tangkap (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "0,5",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-12",
+     "kode": "IKSK.12",
+     "nama": "Nilai Survey Kepuasan Masyarakat Ditjen Perikanan Tangkap (nilai)",
+     "satuan": "Nilai",
+     "periode": null,
+     "targetAwal": "88,8",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-13",
+     "kode": "IKSK.13",
+     "nama": "Rasio Pemberitaan Positif dan Netral Bidang Perikanan Tangkap (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "100",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-14",
+     "kode": "IKSK.14",
+     "nama": "Persentase Penyelesaian Program Penyusunan Peraturan Menteri dan Keputusan Menteri bidang Perikanan Tangkap (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "100",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-15",
+     "kode": "IKSK.15",
+     "nama": "Persentase penyelesaian masalah hukum lingkup Ditjen Perikanan Tangkap (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "100",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-16",
+     "kode": "IKSK.16",
+     "nama": "Nilai Proposal Inovasi Pelayanan Publik Ditjen Perikanan Tangkap (nilai)",
+     "satuan": "Nilai",
+     "periode": null,
+     "targetAwal": "78",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-17",
+     "kode": "IKSK.17",
+     "nama": "Nilai Pengawasan Kearsipan Internal Ditjen Perikanan Tangkap (nilai)",
+     "satuan": "Nilai",
+     "periode": null,
+     "targetAwal": "81",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-18",
+     "kode": "IKSK.18",
+     "nama": "Nilai Indikator Kinerja Pelaksanaan Anggaran Ditjen Perikanan Tangkap (nilai)",
+     "satuan": "Nilai",
+     "periode": null,
+     "targetAwal": "92,1",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-19",
+     "kode": "IKSK.19",
+     "nama": "Nilai Keterbukaan Informasi Publik Ditjen Perikanan Tangkap (nilai)",
+     "satuan": "Nilai",
+     "periode": null,
+     "targetAwal": "92",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-20",
+     "kode": "IKSK.20",
+     "nama": "Nilai Pembangunan Integritas Ditjen Perikanan Tangkap (nilai)",
+     "satuan": "Nilai",
+     "periode": null,
+     "targetAwal": "77",
+     "wajibLampiran": false,
+     "aktif": true
+    },
+    {
+     "id": "set-21",
+     "kode": "IKSK.21",
+     "nama": "Persentase Penyelesaian Proses Bisnis Level 2 dan 3 serta SOP Ditjen Perikanan Tangkap (persen)",
+     "satuan": "Persen",
+     "periode": null,
+     "targetAwal": "66",
+     "wajibLampiran": false,
+     "aktif": true
+    }
+   ]
+  }
+ ],
+ "satker": [
+  {
+   "id": "balai-besar-penangkapan-ikan-bbpi",
+   "nama": "Balai Besar Penangkapan Ikan (BBPI)",
+   "namaLengkap": "Balai Besar Penangkapan Ikan",
+   "kelompok": "UPT",
+   "jenis": "BBPI",
+   "kabKota": "Semarang",
+   "provinsi": "Jawa Tengah",
+   "profile": "UPT",
+   "penerima": "Kepala Balai Besar Penangkapan Ikan",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "pps-belawan",
+   "nama": "PPS Belawan",
+   "namaLengkap": "Pelabuhan Perikanan Samudera Belawan",
+   "kelompok": "UPT",
+   "jenis": "PPS",
+   "kabKota": "Medan",
+   "provinsi": "Sumatera Utara",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Samudera Belawan",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "pps-bungus",
+   "nama": "PPS Bungus",
+   "namaLengkap": "Pelabuhan Perikanan Samudera Bungus",
+   "kelompok": "UPT",
+   "jenis": "PPS",
+   "kabKota": "Padang",
+   "provinsi": "Sumatera Barat",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Samudera Bungus",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "pps-cilacap",
+   "nama": "PPS Cilacap",
+   "namaLengkap": "Pelabuhan Perikanan Samudera Cilacap",
+   "kelompok": "UPT",
+   "jenis": "PPS",
+   "kabKota": "Cilacap",
+   "provinsi": "Jawa Tengah",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Samudera Cilacap",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "pps-nizam-zachman-jakarta",
+   "nama": "PPS Nizam Zachman Jakarta",
+   "namaLengkap": "Pelabuhan Perikanan Samudera Nizam Zachman Jakarta",
+   "kelompok": "UPT",
+   "jenis": "PPS",
+   "kabKota": "Jakarta Utara",
+   "provinsi": "DKI Jakarta",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Samudera Nizam Zachman Jakarta",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "pps-kendari",
+   "nama": "PPS Kendari",
+   "namaLengkap": "Pelabuhan Perikanan Samudera Kendari",
+   "kelompok": "UPT",
+   "jenis": "PPS",
+   "kabKota": "Kendari",
+   "provinsi": "Sulawesi Tenggara",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Samudera Kendari",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "pps-bitung",
+   "nama": "PPS Bitung",
+   "namaLengkap": "Pelabuhan Perikanan Samudera Bitung",
+   "kelompok": "UPT",
+   "jenis": "PPS",
+   "kabKota": "Bitung",
+   "provinsi": "Sulawesi Utara",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Samudera Bitung",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "ppn-sibolga",
+   "nama": "PPN Sibolga",
+   "namaLengkap": "Pelabuhan Perikanan Nusantara Sibolga",
+   "kelompok": "UPT",
+   "jenis": "PPN",
+   "kabKota": "Sibolga",
+   "provinsi": "Sumatera Utara",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Nusantara Sibolga",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "ppn-tanjungpandan",
+   "nama": "PPN Tanjungpandan",
+   "namaLengkap": "Pelabuhan Perikanan Nusantara Tanjungpandan",
+   "kelompok": "UPT",
+   "jenis": "PPN",
+   "kabKota": "Belitung",
+   "provinsi": "Kepulauan Bangka Belitung",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Nusantara Tanjungpandan",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "ppn-sungailiat",
+   "nama": "PPN Sungailiat",
+   "namaLengkap": "Pelabuhan Perikanan Nusantara Sungailiat",
+   "kelompok": "UPT",
+   "jenis": "PPN",
+   "kabKota": "Bangka",
+   "provinsi": "Kepulauan Bangka Belitung",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Nusantara Sungailiat",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "ppn-palabuhanratu",
+   "nama": "PPN Palabuhanratu",
+   "namaLengkap": "Pelabuhan Perikanan Nusantara Palabuhanratu",
+   "kelompok": "UPT",
+   "jenis": "PPN",
+   "kabKota": "Sukabumi",
+   "provinsi": "Jawa Barat",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Nusantara Palabuhanratu",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "ppn-karangantu",
+   "nama": "PPN Karangantu",
+   "namaLengkap": "Pelabuhan Perikanan Nusantara Karangantu",
+   "kelompok": "UPT",
+   "jenis": "PPN",
+   "kabKota": "Serang",
+   "provinsi": "Banten",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Nusantara Karangantu",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "ppn-pekalongan",
+   "nama": "PPN Pekalongan",
+   "namaLengkap": "Pelabuhan Perikanan Nusantara Pekalongan",
+   "kelompok": "UPT",
+   "jenis": "PPN",
+   "kabKota": "Pekalongan",
+   "provinsi": "Jawa Tengah",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Nusantara Pekalongan",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "ppn-kejawanan",
+   "nama": "PPN Kejawanan",
+   "namaLengkap": "Pelabuhan Perikanan Nusantara Kejawanan",
+   "kelompok": "UPT",
+   "jenis": "PPN",
+   "kabKota": "Cirebon",
+   "provinsi": "Jawa Barat",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Nusantara Kejawanan",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "ppn-prigi",
+   "nama": "PPN Prigi",
+   "namaLengkap": "Pelabuhan Perikanan Nusantara Prigi",
+   "kelompok": "UPT",
+   "jenis": "PPN",
+   "kabKota": "Trenggalek",
+   "provinsi": "Jawa Timur",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Nusantara Prigi",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "ppn-brondong",
+   "nama": "PPN Brondong",
+   "namaLengkap": "Pelabuhan Perikanan Nusantara Brondong",
+   "kelompok": "UPT",
+   "jenis": "PPN",
+   "kabKota": "Lamongan",
+   "provinsi": "Jawa Timur",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Nusantara Brondong",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "ppn-pemangkat",
+   "nama": "PPN Pemangkat",
+   "namaLengkap": "Pelabuhan Perikanan Nusantara Pemangkat",
+   "kelompok": "UPT",
+   "jenis": "PPN",
+   "kabKota": "Sambas",
+   "provinsi": "Kalimantan Barat",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Nusantara Pemangkat",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "ppn-pengambengan",
+   "nama": "PPN Pengambengan",
+   "namaLengkap": "Pelabuhan Perikanan Nusantara Pengambengan",
+   "kelompok": "UPT",
+   "jenis": "PPN",
+   "kabKota": "Jembrana",
+   "provinsi": "Bali",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Nusantara Pengambengan",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "ppn-kwandang",
+   "nama": "PPN Kwandang",
+   "namaLengkap": "Pelabuhan Perikanan Nusantara Kwandang",
+   "kelompok": "UPT",
+   "jenis": "PPN",
+   "kabKota": "Gorontalo Utara",
+   "provinsi": "Gorontalo",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Nusantara Kwandang",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "ppn-ambon",
+   "nama": "PPN Ambon",
+   "namaLengkap": "Pelabuhan Perikanan Nusantara Ambon",
+   "kelompok": "UPT",
+   "jenis": "PPN",
+   "kabKota": "Ambon",
+   "provinsi": "Maluku",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Nusantara Ambon",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "ppn-ternate",
+   "nama": "PPN Ternate",
+   "namaLengkap": "Pelabuhan Perikanan Nusantara Ternate",
+   "kelompok": "UPT",
+   "jenis": "PPN",
+   "kabKota": "Ternate",
+   "provinsi": "Maluku Utara",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Nusantara Ternate",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "ppn-tual",
+   "nama": "PPN Tual",
+   "namaLengkap": "Pelabuhan Perikanan Nusantara Tual",
+   "kelompok": "UPT",
+   "jenis": "PPN",
+   "kabKota": "Tual",
+   "provinsi": "Maluku",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Nusantara Tual",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "ppp-teluk-batang",
+   "nama": "PPP Teluk Batang",
+   "namaLengkap": "Pelabuhan Perikanan Pantai Teluk Batang",
+   "kelompok": "UPT",
+   "jenis": "PPP",
+   "kabKota": "Kayong Utara",
+   "provinsi": "Kalimantan Barat",
+   "profile": "UPT",
+   "penerima": "Kepala Pelabuhan Perikanan Pantai Teluk Batang",
+   "tembusanTanpa": null,
+   "aktif": true
+  },
+  {
+   "id": "direktorat-pengelolaan-sumber-daya-ikan-psdi",
+   "nama": "Direktorat Pengelolaan Sumber Daya Ikan (PSDI)",
+   "namaLengkap": "Direktorat Pengelolaan Sumber Daya Ikan",
+   "kelompok": "DIT",
+   "jenis": "PSDI",
+   "kabKota": null,
+   "provinsi": null,
+   "profile": "PSDI",
+   "penerima": "Direktur Pengelolaan Sumber Daya Ikan",
+   "tembusanTanpa": "Direktur Pengelolaan Sumber Daya Ikan",
+   "aktif": true
+  },
+  {
+   "id": "direktorat-kapal-perikanan-dan-alat-penangkapan-ikan-kapi",
+   "nama": "Direktorat Kapal Perikanan dan Alat Penangkapan Ikan (KAPI)",
+   "namaLengkap": "Direktorat Kapal Perikanan dan Alat Penangkapan Ikan",
+   "kelompok": "DIT",
+   "jenis": "KAPI",
+   "kabKota": null,
+   "provinsi": null,
+   "profile": "KAPI",
+   "penerima": "Direktur Kapal Perikanan dan Alat Penangkapan Ikan",
+   "tembusanTanpa": "Direktur Kapal Perikanan dan Alat Penangkapan Ikan",
+   "aktif": true
+  },
+  {
+   "id": "direktorat-kepelabuhanan-perikanan-kp",
+   "nama": "Direktorat Kepelabuhanan Perikanan (KP)",
+   "namaLengkap": "Direktorat Kepelabuhanan Perikanan",
+   "kelompok": "DIT",
+   "jenis": "KP",
+   "kabKota": null,
+   "provinsi": null,
+   "profile": "KP",
+   "penerima": "Direktur Kepelabuhanan Perikanan",
+   "tembusanTanpa": "Direktur Kepelabuhanan Perikanan",
+   "aktif": true
+  },
+  {
+   "id": "direktorat-perlindungan-dan-pemberdayaan-nelayan-ppn",
+   "nama": "Direktorat Perlindungan dan Pemberdayaan Nelayan (PPN)",
+   "namaLengkap": "Direktorat Perlindungan dan Pemberdayaan Nelayan",
+   "kelompok": "DIT",
+   "jenis": "PPN",
+   "kabKota": null,
+   "provinsi": null,
+   "profile": "PPN",
+   "penerima": "Direktur Perlindungan dan Pemberdayaan Nelayan",
+   "tembusanTanpa": "Direktur Perlindungan dan Pemberdayaan Nelayan",
+   "aktif": true
+  },
+  {
+   "id": "direktorat-usaha-penangkapan-ikan-upi",
+   "nama": "Direktorat Usaha Penangkapan Ikan (UPI)",
+   "namaLengkap": "Direktorat Usaha Penangkapan Ikan",
+   "kelompok": "DIT",
+   "jenis": "UPI",
+   "kabKota": null,
+   "provinsi": null,
+   "profile": "UPI",
+   "penerima": "Direktur Usaha Penangkapan Ikan",
+   "tembusanTanpa": "Direktur Usaha Penangkapan Ikan",
+   "aktif": true
+  },
+  {
+   "id": "sekretariat-ditjen-perikanan-tangkap",
+   "nama": "Sekretariat Ditjen Perikanan Tangkap",
+   "namaLengkap": "Sekretariat Ditjen Perikanan Tangkap",
+   "kelompok": "SET",
+   "jenis": "SET",
+   "kabKota": null,
+   "provinsi": null,
+   "profile": "SET",
+   "penerima": "Sekretaris Ditjen Perikanan Tangkap",
+   "tembusanTanpa": "Sekretaris Ditjen Perikanan Tangkap",
+   "aktif": true
+  }
+ ],
+ "tembusan": [
+  "Sekretaris Ditjen Perikanan Tangkap",
+  "Direktur Kepelabuhanan Perikanan",
+  "Direktur Pengelolaan Sumber Daya Ikan",
+  "Direktur Kapal Perikanan dan Alat Penangkapan Ikan",
+  "Direktur Usaha Penangkapan Ikan",
+  "Direktur Perlindungan dan Pemberdayaan Nelayan"
+ ]
+}

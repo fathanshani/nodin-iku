@@ -1,46 +1,66 @@
-export type Form = { tw: string; upt: string; no: string; tgl: string; kat: string; t: Record<number, string>; c: Record<number, string> };
+import type { Config } from "./config";
+import DEFAULT from "./default-config.json";
+
+// Tipe runtime (dipakai UI, nota, Word, PDF). Dibentuk dari Config lewat compile().
+export type Item = { id: string; kode?: string; name: string; sat: string; per?: string; target?: string; dd: boolean };
+export type Profile = { key: string; hasPer: boolean; items: Item[] };
+export type Satker = { id: string; n: string; group: "UPT" | "DIT" | "SET"; j: string; k?: string; p?: string; full: string; profile: string; to: string; self?: string };
+/** t / c / lampiran memakai id IKU (stabil), bukan nomor urut. satker = id satker. */
+export type Form = { tw: string; satker: string; no: string; tgl: string; kat: string; t: Record<string, string>; c: Record<string, string> };
 export type StoredFile = { name: string; type: string; blob: Blob };
-export type FilesMap = Record<number, StoredFile[]>;
-export const EMPTY: Form = { tw: "", upt: "", no: "", tgl: "", kat: "", t: {}, c: {} };
+export type FilesMap = Record<string, StoredFile[]>;
+export const EMPTY: Form = { tw: "", satker: "", no: "", tgl: "", kat: "", t: {}, c: {} };
 
-export const IKU: [string, string, string][] = [
-["Penerimaan PNBP Non SDA","Juta Rupiah","Triwulanan"],["Volume produksi perikanan tangkap","Ton","Triwulanan"],
-["Persentase permohonan pengusahaan yang dianalisa dan/atau dievaluasi","Persen","Tahunan"],["Tingkat Kinerja Pelabuhan","Nilai","Triwulanan"],
-["Tingkat Pelayanan Kesyahbandaran","Persen","Tahunan"],["Persentase Pengendalian Pengembangan Fasilitas","Persen","Tahunan"],
-["Nilai Pengendalian Lingkungan","Nilai","Triwulanan"],["Kapal Perikanan izin daerah yang memenuhi ketentuan","Kapal","Triwulanan"],
-["Tingkat Pemenuhan Persyaratan Bekerja Awak Kapal Perikanan (Nilai)","Nilai","Semesteran"],
-["Nilai Pembangunan Zona integritas menuju Wilayah Bebas dari Korupsi (WBK)","Nilai","Tahunan"],
-["Persentase Rekomendasi Hasil Pengawasan yang Dimanfaatkan untuk Perbaikan Kinerja","Persen","Triwulanan"],
-["Nilai PM SAKIP","Nilai","Tahunan"],["Indeks Profesionalitas ASN","Indeks","Semesteran"],
-["Persentase Rencana Umum Pengadaan PBJ yang Diumumkan pada SIRUP","Persen","Triwulanan"],["Persentase Pengelolaan BMN","Persen","Tahunan"],
-["Nilai IKPA","Nilai","Semesteran"],["Nilai Kinerja Perencanaan Anggaran","Nilai","Tahunan"],["Nilai Survei Kepuasan Masyarakat lingkup","Indeks","Triwulanan"]];
+/** Konfigurasi bawaan (cadangan bila server/database tidak bisa dijangkau). Isinya sama dengan data awal di Supabase. */
+export const DEFAULT_CONFIG = DEFAULT as unknown as Config;
 
-export const UPT = `Balai Besar Penangkapan Ikan (BBPI)|BBPI|Semarang|Jawa Tengah
-PPS Belawan|PPS|Medan|Sumatera Utara
-PPS Bungus|PPS|Padang|Sumatera Barat
-PPS Cilacap|PPS|Cilacap|Jawa Tengah
-PPS Nizam Zachman Jakarta|PPS|Jakarta Utara|DKI Jakarta
-PPS Kendari|PPS|Kendari|Sulawesi Tenggara
-PPS Bitung|PPS|Bitung|Sulawesi Utara
-PPN Sibolga|PPN|Sibolga|Sumatera Utara
-PPN Tanjungpandan|PPN|Belitung|Kepulauan Bangka Belitung
-PPN Sungailiat|PPN|Bangka|Kepulauan Bangka Belitung
-PPN Palabuhanratu|PPN|Sukabumi|Jawa Barat
-PPN Karangantu|PPN|Serang|Banten
-PPN Pekalongan|PPN|Pekalongan|Jawa Tengah
-PPN Kejawanan|PPN|Cirebon|Jawa Barat
-PPN Prigi|PPN|Trenggalek|Jawa Timur
-PPN Brondong|PPN|Lamongan|Jawa Timur
-PPN Pemangkat|PPN|Sambas|Kalimantan Barat
-PPN Pengambengan|PPN|Jembrana|Bali
-PPN Kwandang|PPN|Gorontalo Utara|Gorontalo
-PPN Ambon|PPN|Ambon|Maluku
-PPN Ternate|PPN|Ternate|Maluku Utara
-PPN Tual|PPN|Tual|Maluku
-PPP Teluk Batang|PPP|Kayong Utara|Kalimantan Barat`.split("\n").map((l) => { const [n, j, k, p] = l.split("|"); return { n, j, k, p }; });
+type Runtime = { profiles: Record<string, Profile>; satker: Satker[]; tembusan: string[] };
 
-const PFX: Record<string, string> = { PPS: "Pelabuhan Perikanan Samudera ", PPN: "Pelabuhan Perikanan Nusantara ", PPP: "Pelabuhan Perikanan Pantai " };
-export const fullName = (u: (typeof UPT)[number]) => (u.j === "BBPI" ? "Balai Besar Penangkapan Ikan" : PFX[u.j] + u.n.replace(/^PP[SNP] /, ""));
+/** Ubah Config (bentuk database) ke bentuk runtime. Hanya IKU dan satker yang aktif yang ikut. */
+export function compile(cfg: Config): Runtime {
+  const profiles: Record<string, Profile> = {};
+  for (const p of cfg.profiles) {
+    profiles[p.key] = {
+      key: p.key,
+      hasPer: p.hasPeriode,
+      items: p.items.filter((it) => it.aktif).map((it): Item => ({
+        id: it.id, kode: it.kode ?? undefined, name: it.nama, sat: it.satuan,
+        per: it.periode ?? undefined, target: it.targetAwal ?? undefined, dd: it.wajibLampiran,
+      })),
+    };
+  }
+  const satker = cfg.satker.filter((s) => s.aktif).map((s): Satker => ({
+    id: s.id, n: s.nama, group: s.kelompok, j: s.jenis, k: s.kabKota ?? undefined, p: s.provinsi ?? undefined,
+    full: s.namaLengkap, profile: s.profile, to: s.penerima, self: s.tembusanTanpa ?? undefined,
+  }));
+  return { profiles, satker, tembusan: cfg.tembusan };
+}
+
+// Konfigurasi aktif. Dimulai dari data bawaan (server dan browser sama, jadi tidak ada hydration mismatch),
+// lalu diganti oleh applyConfig() setelah konfigurasi dari cache/server berhasil dimuat.
+let RT: Runtime = compile(DEFAULT_CONFIG);
+export const applyConfig = (cfg: Config) => { RT = compile(cfg); };
+export const getSatker = () => RT.satker;
+export const getProfiles = () => RT.profiles;
+
+export const satkerOf = (f: Form): Satker | null => (f.satker !== "" ? RT.satker.find((s) => s.id === f.satker) ?? null : null);
+export const profileOf = (f: Form): Profile => RT.profiles[satkerOf(f)?.profile ?? ""] ?? Object.values(RT.profiles)[0];
+export const itemsOf = (f: Form): Item[] => (satkerOf(f) ? profileOf(f).items : []);
+/** Target awal (isian bawaan) per id IKU untuk sebuah profil. */
+export const defaultTargets = (profile: string): Record<string, string> =>
+  Object.fromEntries((RT.profiles[profile]?.items ?? []).filter((it) => it.target).map((it) => [it.id, it.target as string]));
+
+/** Tembusan: daftar standar, tanpa penerima surat itu sendiri (untuk Direktorat/Sekretariat). */
+export const tembusanOf = (s: Satker) => RT.tembusan.filter((x) => x !== s.self);
+
+// ---------- Migrasi draf lama (kunci berupa nomor urut) ----------
+// Draf lama menyimpan satker sebagai indeks daftar bawaan dan Target/Capaian/lampiran menurut nomor urut IKU.
+export const legacySatkerId = (idx: string): string => DEFAULT_CONFIG.satker[+idx]?.id ?? "";
+export const legacyItemIds = (satkerId: string): string[] => {
+  const s = DEFAULT_CONFIG.satker.find((x) => x.id === satkerId);
+  return DEFAULT_CONFIG.profiles.find((p) => p.key === s?.profile)?.items.map((i) => i.id) ?? [];
+};
+
 const BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 export const fmtDate = (v: string) => { if (!v) return ""; const [y, m, d] = v.split("-"); return `${+d} ${BULAN[+m - 1]} ${y}`; };
 
@@ -51,8 +71,8 @@ export function pn(s?: string): number | null {
   const n = Number(s); return isNaN(n) ? null : n;
 }
 export const fmt = (n: number) => n.toLocaleString("id-ID", { maximumFractionDigits: 2 });
-export function pctNum(f: Form, i: number): number | null { const t = pn(f.t[i]), c = pn(f.c[i]); return t && c !== null ? Math.round((c / t) * 100) : null; }
-export const pct = (f: Form, i: number) => { const p = pctNum(f, i); return p === null ? "-" : p + "%"; };
+export function pctNum(f: Form, it: Item): number | null { const t = pn(f.t[it.id]), c = pn(f.c[it.id]); return t && c !== null ? Math.round((c / t) * 100) : null; }
+export const pct = (f: Form, it: Item) => { const p = pctNum(f, it); return p === null ? "-" : p + "%"; };
 
 /** Mode development: Target & lampiran TIDAK wajib (memudahkan testing). Di production wajib.
  *  Paksa lewat env: NEXT_PUBLIC_SKIP_VALIDATION=true|false */

@@ -17,8 +17,8 @@ export default function ThemeToggle() {
   };
   const Icon = t === "light" ? Sun : t === "dark" ? Moon : Monitor;
   return (
-    <button onClick={() => apply(NEXT[t])} aria-label={`Tema: ${LABEL[t]}`} className="flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-sm font-medium text-priink active:scale-95">
-      <Icon size={16} /> {LABEL[t]}
+    <button onClick={() => apply(NEXT[t])} aria-label={`Tema: ${LABEL[t]}`} title={`Tema: ${LABEL[t]}`} className="flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 p-2 text-sm font-medium text-white backdrop-blur transition active:scale-95 md:px-3">
+      <Icon size={18} /><span className="hidden md:inline">{LABEL[t]}</span>
     </button>
   );
 }
