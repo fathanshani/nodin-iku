@@ -1,5 +1,5 @@
 import { jsPDF } from "jspdf";
-import { Form, satkerOf, itemsOf, profileOf, tembusanOf, fmtDate, pn, fmt, pct, yearOf } from "./data";
+import { Form, satkerOf, onItemsOf, profileOf, tembusanOf, fmtDate, pn, fmt, pct, yearOf } from "./data";
 
 /**
  * Nota Dinas digambar langsung (vektor) mengikuti geometri template nodin.docx:
@@ -13,7 +13,7 @@ const PAD = 5.4, LH_S = 15.85, LH_L = 15.85, TOP1 = 74.1;
 
 export function buildNota(f: Form): ArrayBuffer {
   const d = new jsPDF({ unit: "pt", format: "a4" });
-  const sk = satkerOf(f)!, nm = sk.full, items = itemsOf(f), N = items.length, hasPer = profileOf(f).hasPer;
+  const sk = satkerOf(f)!, nm = sk.full, items = onItemsOf(f), N = items.length, hasPer = profileOf(f).hasPer;
   const X = hasPer ? X_UPT : X_DIT, NC = X.length - 1;
   const tw = "Triwulan " + f.tw, yr = yearOf(f);
   const set = (s: number, b = false) => { d.setFont("helvetica", b ? "bold" : "normal"); d.setFontSize(s); };

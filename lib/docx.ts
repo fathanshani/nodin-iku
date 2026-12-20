@@ -1,12 +1,12 @@
 import JSZip from "jszip";
-import { Form, Satker, satkerOf, itemsOf, profileOf, tembusanOf, fmtDate, pn, fmt, pct, yearOf, DEFAULT_CONFIG } from "./data";
+import { Form, Satker, satkerOf, onItemsOf, profileOf, tembusanOf, fmtDate, pn, fmt, pct, yearOf, DEFAULT_CONFIG } from "./data";
 
 const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 const els = (n: Element | Document, tag: string) => Array.from(n.getElementsByTagNameNS(W, tag));
 const kids = (n: Element, tag: string) => Array.from(n.childNodes).filter((c) => c.nodeType === 1 && (c as Element).localName === tag) as Element[];
 
 function values(f: Form): Record<string, string> {
-  const sk = satkerOf(f)!, items = itemsOf(f), tw = "Triwulan " + f.tw;
+  const sk = satkerOf(f)!, items = onItemsOf(f), tw = "Triwulan " + f.tw;
   const have = items.filter((it) => pn(f.c[it.id]) !== null).length;
   const v: Record<string, string> = {
     No_Surat: f.no, Nama_UPT: sk.full, Nama_Satker: sk.full, Triwulan: tw, Tahun: yearOf(f), Tgl_Surat: fmtDate(f.tgl),
@@ -47,7 +47,7 @@ const cellW = (tc: Element) => els(tc, "tcW")[0];
 
 /** Bentuk ulang tabel IKU sesuai profil satker: jumlah baris, isi kolom, dan (bila perlu) tanpa kolom Periode. */
 function buildTable(doc: Document, f: Form) {
-  const items = itemsOf(f), hasPer = profileOf(f).hasPer;
+  const items = onItemsOf(f), hasPer = profileOf(f).hasPer;
   const tbl = els(doc, "tbl")[0];
   const rows = kids(tbl, "tr"), header = rows[0], proto = rows[1];
   rows.slice(1).forEach((r) => tbl.removeChild(r));
@@ -91,7 +91,7 @@ export async function fillDocx(buf: ArrayBuffer, f: Form): Promise<Uint8Array> {
   const zip = await JSZip.loadAsync(buf);
   const xml = await zip.file("word/document.xml")!.async("string");
   const doc = new DOMParser().parseFromString(xml, "application/xml");
-  const sk = satkerOf(f)!, v = values(f), N = itemsOf(f).length;
+  const sk = satkerOf(f)!, v = values(f), N = onItemsOf(f).length;
   buildTable(doc, f);
   // Tembusan: daftar dari konfigurasi; penerima surat sendiri tidak dicantumkan.
   buildTembusan(doc, sk);

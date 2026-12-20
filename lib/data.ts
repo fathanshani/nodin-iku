@@ -6,10 +6,11 @@ export type Item = { id: string; kode?: string; name: string; sat: string; per?:
 export type Profile = { key: string; hasPer: boolean; items: Item[] };
 export type Satker = { id: string; n: string; group: "UPT" | "DIT" | "SET"; j: string; k?: string; p?: string; full: string; profile: string; to: string; self?: string };
 /** t / c / lampiran memakai id IKU (stabil), bukan nomor urut. satker = id satker. */
-export type Form = { tw: string; satker: string; no: string; tgl: string; kat: string; t: Record<string, string>; c: Record<string, string> };
+export type Form = { tw: string; satker: string; no: string; tgl: string; kat: string; t: Record<string, string>; c: Record<string, string>;
+  /** id IKU yang dimatikan (OFF). Default semua ON; IKU OFF tidak masuk nota dinas, lampiran, maupun hitungan. */ off: Record<string, boolean> };
 export type StoredFile = { name: string; type: string; blob: Blob };
 export type FilesMap = Record<string, StoredFile[]>;
-export const EMPTY: Form = { tw: "", satker: "", no: "", tgl: "", kat: "", t: {}, c: {} };
+export const EMPTY: Form = { tw: "", satker: "", no: "", tgl: "", kat: "", t: {}, c: {}, off: {} };
 
 /** Konfigurasi bawaan (cadangan bila server/database tidak bisa dijangkau). Isinya sama dengan data awal di Supabase. */
 export const DEFAULT_CONFIG = DEFAULT as unknown as Config;
@@ -46,6 +47,8 @@ export const getProfiles = () => RT.profiles;
 export const satkerOf = (f: Form): Satker | null => (f.satker !== "" ? RT.satker.find((s) => s.id === f.satker) ?? null : null);
 export const profileOf = (f: Form): Profile => RT.profiles[satkerOf(f)?.profile ?? ""] ?? Object.values(RT.profiles)[0];
 export const itemsOf = (f: Form): Item[] => (satkerOf(f) ? profileOf(f).items : []);
+/** IKU yang aktif (ON) untuk dilaporkan: dasar untuk nota, Word, dan PDF. */
+export const onItemsOf = (f: Form): Item[] => itemsOf(f).filter((it) => !f.off[it.id]);
 /** Target awal (isian bawaan) per id IKU untuk sebuah profil. */
 export const defaultTargets = (profile: string): Record<string, string> =>
   Object.fromEntries((RT.profiles[profile]?.items ?? []).filter((it) => it.target).map((it) => [it.id, it.target as string]));

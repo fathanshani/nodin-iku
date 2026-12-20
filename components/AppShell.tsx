@@ -3,16 +3,14 @@ import ThemeToggle from "./ThemeToggle";
 
 type Props = { title: string; hero?: "user" | "admin" | false; right?: React.ReactNode; devBadge?: boolean; children: React.ReactNode };
 
-/** Kerangka bersama halaman pengguna & admin: header bergambar, banner, latar gelombang, tombol tema. */
+/** Kerangka bersama halaman pengguna & admin: header polos biru tua, banner, latar gelombang, tombol tema. */
 export default function AppShell({ title, hero = "user", right, devBadge, children }: Props) {
   return (
     <div className="app-bg">
       <header className="relative overflow-hidden bg-nav text-white">
-        <div aria-hidden className="art absolute inset-0" style={{ backgroundImage: "var(--img-header)", backgroundPosition: "right center" }} />
-        <div aria-hidden className="absolute inset-0 bg-nav/80 md:hidden" />
         <div className="relative mx-auto flex max-w-[1400px] items-center gap-3 px-3 pb-3 pt-[calc(env(safe-area-inset-top)+12px)] md:gap-4 md:px-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/theme/kkp.png" alt="/theme/logo.svg" className="h-11 w-11 shrink-0 md:h-14 md:w-14" />
+          <img src="/theme/kkp.png" alt="Logo Kementerian Kelautan dan Perikanan" className="h-11 w-11 shrink-0 md:h-14 md:w-14" />
           <div className="min-w-0 leading-tight">
             <p className="truncate text-sm font-bold md:text-base">Kementerian Kelautan dan Perikanan</p>
             <p className="truncate text-[11px] opacity-85">Direktorat Jenderal Perikanan Tangkap</p>

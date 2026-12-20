@@ -19,3 +19,6 @@ Gambar bawaan berupa SVG pengganti di `public/theme/` — **timpa dengan gambar 
 - `logo.svg` (logo di header; ganti dengan logo resmi, mis. `logo.png` lalu ubah `src` di AppShell)
 - `header-art.svg` (latar header), `hero-art.svg` (banner), `wave-bg.svg` (gelombang di dasar halaman)
 Bila formatnya berbeda (png/jpg/webp), ubah tiga URL di bagian atas `app/globals.css` (`--img-header`, `--img-hero`, `--img-wave`). Mode gelap otomatis meredupkan gambar.
+
+## ON/OFF per IKU
+Setiap baris IKU punya saklar ON/OFF (default ON). IKU yang ON wajib Target dan lampiran (PDF); IKU yang OFF tidak muncul di nota (PDF/Word), tidak dibuatkan sampul/lampiran, dan tidak dihitung pada "Dari total N IKU". Nomor di nota otomatis berurutan dari IKU yang ON. Status ON/OFF tersimpan di draf browser. Kolom "Wajib lampiran" di admin tidak lagi dipakai formulir pengguna.

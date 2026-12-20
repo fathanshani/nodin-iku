@@ -6,7 +6,7 @@ import IkuCard, { ROW } from "@/components/IkuCard";
 import AppShell from "@/components/AppShell";
 import { useForm, loadFiles, saveFiles, clearFiles } from "@/lib/store";
 import { useConfigMeta, loadConfig } from "@/lib/configStore";
-import { getSatker, FilesMap, satkerOf, itemsOf, defaultTargets, legacyItemIds, pn, RELAX } from "@/lib/data";
+import { getSatker, FilesMap, satkerOf, itemsOf, onItemsOf, defaultTargets, legacyItemIds, pn, RELAX } from "@/lib/data";
 
 export default function Page() {
   const f = useForm();
@@ -25,33 +25,35 @@ export default function Page() {
   useEffect(() => { if (!msg) return; const id = setTimeout(() => setMsg(null), 5000); return () => clearTimeout(id); }, [msg]);
   const setFiles = (x: FilesMap) => { setFilesState(x); saveFiles(x); };
 
-  const sk = satkerOf(f), items = itemsOf(f), N = items.length, D = items.filter((x) => x.dd).length;
-  const nT = items.filter((x) => pn(f.t[x.id])).length;
-  const nF = items.filter((x) => x.dd && (files[x.id] ?? []).length).length;
+  const sk = satkerOf(f), items = itemsOf(f), on = onItemsOf(f), N = items.length, M = on.length;
+  const nT = on.filter((x) => pn(f.t[x.id])).length;
+  const nF = on.filter((x) => (files[x.id] ?? []).length).length;
+  const numOf = new Map(on.map((x, k) => [x.id, k + 1])); // nomor di nota (hanya IKU ON)
   const head = [!!f.tw, !!sk, !!f.no.trim(), !!f.tgl, !!f.kat.trim()];
   const q0 = q.trim().toLowerCase();
-  const shown = items.map((it, k) => ({ it, i: k + 1 })).filter(({ it }) => !q0 || it.name.toLowerCase().includes(q0) || (it.kode ?? "").toLowerCase().includes(q0));
+  const shown = items.map((it) => ({ it, i: numOf.get(it.id) ?? null })).filter(({ it }) => !q0 || it.name.toLowerCase().includes(q0) || (it.kode ?? "").toLowerCase().includes(q0));
 
   /** Ganti satker. Bila jenis IKU-nya berbeda (UPT / tiap direktorat), isian dikosongkan (dengan konfirmasi bila sudah ada data). */
   function pickSatker(v: string) {
     const next = v === "" ? null : getSatker().find((x) => x.id === v) ?? null;
     if (!next || !sk || sk.profile === next.profile) {
-      f.patch(next && !sk ? { satker: v, t: defaultTargets(next.profile), c: {} } : { satker: v });
+      f.patch(next && !sk ? { satker: v, t: defaultTargets(next.profile), c: {}, off: {} } : { satker: v });
       return;
     }
     const def = defaultTargets(sk.profile);
     const dirty = Object.values(f.c).some(Boolean) || Object.values(files).some((x) => x.length) || Object.entries(f.t).some(([k, x]) => x !== (def[k] ?? ""));
     if (dirty && !confirm("Format IKU satker ini berbeda. Target, Capaian, dan lampiran yang sudah diisi akan dikosongkan. Lanjutkan?")) return;
-    f.patch({ satker: v, t: defaultTargets(next.profile), c: {} }); setFiles({}); setShowErr(false);
+    f.patch({ satker: v, t: defaultTargets(next.profile), c: {}, off: {} }); setFiles({}); setShowErr(false);
   }
 
   async function go(kind: "pdf" | "docx") {
     setShowErr(true);
     const headErr = (RELAX ? head.slice(0, 2) : head).findIndex((x) => !x);
     if (headErr >= 0) { setMsg({ t: "Lengkapi informasi surat terlebih dulu.", bad: true }); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-    // Word hanya memuat nota, jadi lampiran hanya diwajibkan untuk PDF.
-    const miss = RELAX ? -1 : items.findIndex((x) => !pn(f.t[x.id]) || (kind === "pdf" && x.dd && !(files[x.id] ?? []).length));
-    if (miss >= 0) { setQ(""); setMsg({ t: `IKU ${miss + 1} belum lengkap (Target${kind === "pdf" && items[miss].dd ? " dan lampiran" : ""} wajib).`, bad: true }); setTimeout(() => document.getElementById(`iku-${miss + 1}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 350); return; }
+    if (M === 0) { setMsg({ t: "Aktifkan (ON) minimal satu IKU untuk dilaporkan.", bad: true }); return; }
+    // IKU yang ON wajib Target & lampiran. Word hanya memuat nota, jadi lampiran hanya diwajibkan untuk PDF.
+    const miss = RELAX ? -1 : on.findIndex((x) => !pn(f.t[x.id]) || (kind === "pdf" && !(files[x.id] ?? []).length));
+    if (miss >= 0) { setQ(""); setMsg({ t: `IKU ${items.indexOf(on[miss]) + 1} belum lengkap (Target${kind === "pdf" ? " dan lampiran" : ""} wajib untuk IKU yang ON).`, bad: true }); setTimeout(() => document.getElementById(`iku-${on[miss].id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 350); return; }
     const save = (data: Uint8Array, type: string, name: string) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
     try {
       if (kind === "docx") {
@@ -68,7 +70,7 @@ export default function Page() {
           try { const { fillTemplate } = await import("@/lib/docx"); const r = await fetch("/api/convert", { method: "POST", body: await fillTemplate(f) }); if (r.ok) nota = await r.arrayBuffer(); } catch {}
         }
         nota = nota ?? buildNota(f);
-        const { bytes, name } = await generatePdf(f, files, nota, (i) => setBusy(`Menggabungkan lampiran IKU ${i}/${N}…`));
+        const { bytes, name } = await generatePdf(f, files, nota, (i) => setBusy(`Menggabungkan lampiran IKU ${i}/${M}…`));
         save(bytes, "application/pdf", name);
         setMsg({ t: "PDF berhasil dibuat dan diunduh." });
       }
@@ -115,7 +117,7 @@ export default function Page() {
               <input className="fld !rounded-full pl-10" placeholder="Cari indikator…" value={q} onChange={(e) => setQ(e.target.value)} /></div>
           </div>
           <div className={`hidden gap-x-3 rounded-t-xl bg-head px-4 py-3 text-sm font-bold text-headink lg:grid ${ROW}`}>
-            <span className="text-center">NO</span><span>Indikator Kinerja Utama</span><span className="text-center">Target</span><span className="text-center">Capaian</span><span className="text-center">%</span><span className="text-center">Data Dukung</span></div>
+            <span className="text-center">NO</span><span>Indikator Kinerja Utama</span><span className="text-center">Target</span><span className="text-center">Capaian</span><span className="text-center">%</span><span className="text-center">Data Dukung</span><span className="text-center">Aktif</span></div>
           <div className="space-y-3 lg:space-y-0 lg:divide-y lg:divide-line lg:rounded-b-xl lg:border lg:border-t-0 lg:border-line">
             {!sk && <p className="p-5 text-center text-sm text-mute">Pilih Satker untuk menampilkan daftar IKU.</p>}
             {sk && shown.length === 0 && <p className="p-5 text-center text-sm text-mute">Tidak ada indikator yang cocok dengan “{q}”.</p>}
@@ -131,10 +133,10 @@ export default function Page() {
           <div className="flex min-w-0 flex-wrap items-center gap-x-2 rounded-2xl border border-line bg-card/90 px-4 py-2 text-sm shadow-card backdrop-blur">
             <Info size={18} className="shrink-0 text-pri" />
             <span>Total <b>{N}</b> indikator kinerja utama</span>
-            {sk && <span className="text-mute">· Target {nT}/{N}{D > 0 && ` · Lampiran wajib ${nF}/${D}`}</span>}
+            {sk && <span className="text-mute">· ON {M} · Target {nT}/{M} · Lampiran {nF}/{M}</span>}
           </div>
           <div className="flex items-center gap-2">
-            <button onClick={() => go("docx")} disabled={!!busy} className="btn-out"><FileText size={18} /> Word</button>
+            <button onClick={() => go("docx")} disabled={!!busy} className="btn-out px-6 py-3">Unduh Word <FileText size={18} /></button>
             <button onClick={() => go("pdf")} disabled={!!busy} className="btn-pri px-6 py-3">
               Unduh PDF {busy ? <Loader2 className="animate-spin" size={18} /> : <FileDown size={18} />}</button>
           </div>

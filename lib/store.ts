@@ -4,7 +4,7 @@ import { persist, createJSONStorage } from "zustand/middleware";
 import { get, set, del } from "idb-keyval";
 import { EMPTY, Form, FilesMap, StoredFile, legacySatkerId, legacyItemIds } from "./data";
 
-type S = Form & { patch: (p: Partial<Form>) => void; setVal: (k: "t" | "c", id: string, v: string) => void; reset: () => void };
+type S = Form & { patch: (p: Partial<Form>) => void; setVal: (k: "t" | "c", id: string, v: string) => void; setOn: (id: string, on: boolean) => void; reset: () => void };
 
 /** Draf versi < 3 memakai indeks satker dan nomor urut IKU. Ubah ke id yang stabil. */
 function migrateDraft(s: unknown, version: number) {
@@ -21,8 +21,9 @@ export const useForm = create<S>()(persist((s) => ({
   ...EMPTY,
   patch: (p) => s(p),
   setVal: (k, id, v) => s((st) => ({ [k]: { ...st[k], [id]: v } }) as Partial<Form>),
+  setOn: (id, on) => s((st) => { const off = { ...st.off }; if (on) delete off[id]; else off[id] = true; return { off }; }),
   reset: () => s({ ...EMPTY }),
-}), { name: "ikuDraft", skipHydration: true, storage: createJSONStorage(() => { if (typeof window === "undefined") throw new Error("ssr"); return window.localStorage; }), version: 3, migrate: (s, v) => migrateDraft(s, v) as never, partialize: ({ tw, satker, no, tgl, kat, t, c }) => ({ tw, satker, no, tgl, kat, t, c }) }));
+}), { name: "ikuDraft", skipHydration: true, storage: createJSONStorage(() => { if (typeof window === "undefined") throw new Error("ssr"); return window.localStorage; }), version: 4, migrate: (s, v) => ({ off: {}, ...migrateDraft(s, v) }) as never, partialize: ({ tw, satker, no, tgl, kat, t, c, off }) => ({ tw, satker, no, tgl, kat, t, c, off }) }));
 
 const KEY = "ikuFiles";
 /** legacyIds: id IKU menurut urutan daftar bawaan, untuk memigrasi lampiran lama yang kuncinya nomor urut. */

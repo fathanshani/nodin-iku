@@ -1,5 +1,5 @@
 import { PDFDocument, StandardFonts, rgb, PDFFont } from "pdf-lib";
-import { Form, FilesMap, satkerOf, itemsOf, fmtDate } from "./data";
+import { Form, FilesMap, satkerOf, onItemsOf, fmtDate } from "./data";
 
 async function toJpeg(b: Blob) {
   const bm = await createImageBitmap(b), c = document.createElement("canvas"); c.width = bm.width; c.height = bm.height;
@@ -14,14 +14,12 @@ function wrap(t: string, font: PDFFont, size: number, max: number) {
 
 /** notaPdf = hasil konversi template DOCX; bila null, hanya lampiran yang digabung. */
 export async function generatePdf(f: Form, files: FilesMap, notaPdf: ArrayBuffer | null, onProgress?: (i: number) => void): Promise<{ bytes: Uint8Array; name: string }> {
-  const sk = satkerOf(f)!, nm = sk.full, items = itemsOf(f), out = await PDFDocument.create();
+  const sk = satkerOf(f)!, nm = sk.full, items = onItemsOf(f), out = await PDFDocument.create();
   if (notaPdf) { const n = await PDFDocument.load(notaPdf); (await out.copyPages(n, n.getPageIndices())).forEach((p) => out.addPage(p)); }
   const fR = await out.embedFont(StandardFonts.Helvetica), fB = await out.embedFont(StandardFonts.HelveticaBold);
   for (let i = 1; i <= items.length; i++) {
     onProgress?.(i);
-    // Lampiran opsional (tidak diunggah & tidak wajib) -> tanpa halaman sampul.
     const it = items[i - 1], list = files[it.id] ?? [];
-    if (!list.length && !it.dd) continue;
     const p = out.addPage([595.28, 841.89]); let y = 790;
     p.drawText("Lampiran Nota Dinas", { x: 56, y, size: 12, font: fB }); y -= 18;
     p.drawText("Nomor", { x: 56, y, size: 12, font: fR }); p.drawText(": " + f.no, { x: 130, y, size: 12, font: fR }); y -= 18;
